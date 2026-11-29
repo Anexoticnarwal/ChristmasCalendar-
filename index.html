@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143627">
+  <meta name="description" content="Open a festive daily door and solve a winter puzzle in the Christmas Advent Calendar.">
+  <title>Christmas Advent Calendar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="puzzles.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <main class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">A little wonder every day</p>
+      <h1>Christmas <span>Advent</span> Calendar</h1>
+      <p class="intro">Open a door, discover something new, and let the winter fun begin.</p>
+      <div class="progress-card" aria-live="polite">
+        <span class="progress-icon" aria-hidden="true">✦</span>
+        <span><strong id="progress-count">0</strong> of 31 completed</span>
+        <span class="progress-divider" aria-hidden="true"></span>
+        <span>🔥 <strong id="streak-count">0</strong> day streak</span>
+      </div>
+    </header>
+
+    <section class="calendar-section" aria-labelledby="calendar-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">December 1 — 31</p>
+          <h2 id="calendar-heading">Your daily surprises</h2>
+        </div>
+        <p class="date-note" id="date-note"></p>
+      </div>
+      <div class="calendar-grid" id="calendar" aria-label="Advent calendar doors"></div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Made for curious minds and cozy winter days <span aria-hidden="true">❄</span></p>
+      <label class="preview-control" for="preview-toggle">
+        <span>Preview / Unlock All Days</span>
+        <input id="preview-toggle" type="checkbox" role="switch" aria-label="Preview and unlock all days">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="puzzle-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="puzzle-prompt">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close puzzle">×</button>
+      <div class="modal-topline"><span class="day-pill" id="day-pill">DAY 1</span><span class="game-label" id="game-label"></span></div>
+      <h2 id="modal-title">A daily challenge</h2>
+      <p class="puzzle-prompt" id="puzzle-prompt"></p>
+      <div id="game-area"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="modal-actions">
+        <button class="button button-quiet" id="hint-button" type="button">Need a hint?</button>
+        <button class="button button-primary" id="submit-button" type="button">Check answer</button>
+      </div>
+      <p class="hint-text" id="hint-text" hidden></p>
+      <div class="fact-card" id="fact-card" hidden></div>
+      <div class="burst" id="burst" aria-hidden="true"></div>
+    </section>
+  </div>
+</body>
+</html>
