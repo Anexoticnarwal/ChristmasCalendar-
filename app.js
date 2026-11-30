@@ -61,6 +61,7 @@ function openPuzzle(day) {
   hintText.hidden = true;
   hintText.textContent = '';
   factCard.hidden = true;
+  document.getElementById('next-puzzle-button').hidden = true;
   document.getElementById('hint-button').disabled = state.completed.includes(day);
   document.getElementById('submit-button').textContent = state.completed.includes(day) ? 'Already completed' : 'Check answer';
   document.getElementById('submit-button').disabled = state.completed.includes(day);
@@ -92,7 +93,7 @@ function renderGame() {
     selectedLetters = [];
     const selected = document.createElement('div');
     selected.className = 'selected-word'; selected.id = 'selected-word'; selected.setAttribute('aria-label', 'Your answer');
-    selected.innerHTML = '<span class="placeholder">Tap letters to build your answer</span>';
+    selected.innerHTML = '<span class="placeholder">Arrange the letters to build your answer</span>';
     const tiles = document.createElement('div');
     tiles.className = 'letter-tiles'; tiles.id = 'letter-tiles';
     makeTiles(activePuzzle.scramble.split(/\s+/).map((letter, id) => ({ letter, id })), tiles);
@@ -101,9 +102,6 @@ function renderGame() {
     const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'button button-quiet'; clear.textContent = 'Clear'; clear.addEventListener('click', clearTiles);
     tools.append(shuffle, clear);
     gameArea.append(selected, tiles, tools);
-    const input = document.createElement('label'); input.className = 'text-answer-label'; input.textContent = 'Or type your answer';
-    const field = document.createElement('input'); field.className = 'answer-input'; field.id = 'typed-answer'; field.type = 'text'; field.autocomplete = 'off'; field.setAttribute('aria-label', 'Type your answer');
-    input.appendChild(field); gameArea.appendChild(input);
     return;
   }
   const label = document.createElement('label'); label.className = 'text-answer-label'; label.textContent = 'Your answer'; label.htmlFor = 'typed-answer';
@@ -125,7 +123,7 @@ function makeTiles(items, container) {
 function renderSelected() {
   const box = document.getElementById('selected-word');
   if (!box) return;
-  box.innerHTML = selectedLetters.length ? '' : '<span class="placeholder">Tap letters to build your answer</span>';
+  box.innerHTML = selectedLetters.length ? '' : '<span class="placeholder">Arrange the letters to build your answer</span>';
   selectedLetters.forEach((item) => { const chip = document.createElement('span'); chip.className = 'selected-letter'; chip.textContent = item.letter; box.appendChild(chip); });
 }
 function clearTiles() {
@@ -143,11 +141,17 @@ function checkAnswer() {
   if (!activePuzzle || state.completed.includes(activePuzzle.day)) return;
   let guess = '';
   if (activePuzzle.type === 'trivia') guess = gameArea.querySelector('.answer-options').dataset.answer || '';
-  else if (activePuzzle.type === 'scramble') guess = document.getElementById('typed-answer').value.trim() || selectedLetters.map((item) => item.letter).join('');
+  else if (activePuzzle.type === 'scramble') guess = selectedLetters.map((item) => item.letter).join('');
   else guess = document.getElementById('typed-answer').value.trim();
   if (!guess) { feedback.textContent = 'Choose or enter an answer to give it a try!'; feedback.className = 'feedback gentle'; return; }
   if (normalize(guess) === normalize(activePuzzle.answer)) completePuzzle();
   else { feedback.textContent = 'Not quite—but you’re getting closer. Give it another try!'; feedback.className = 'feedback try-again'; }
+}
+function getNextPuzzle() {
+  const available = PUZZLES.filter((puzzle) => isUnlocked(puzzle.day) && !state.completed.includes(puzzle.day));
+  if (!available.length) return null;
+  const later = available.find((puzzle) => puzzle.day > activePuzzle.day);
+  return later || available[0];
 }
 function completePuzzle() {
   const today = localDateKey(new Date());
@@ -163,6 +167,11 @@ function completePuzzle() {
   document.getElementById('submit-button').textContent = 'Solved!';
   document.getElementById('hint-button').disabled = true;
   factCard.textContent = `Did you know? ${activePuzzle.fact}`; factCard.hidden = false;
+  const nextPuzzle = getNextPuzzle();
+  const nextButton = document.getElementById('next-puzzle-button');
+  nextButton.hidden = !nextPuzzle;
+  nextButton.textContent = nextPuzzle ? `Try Day ${nextPuzzle.day} next` : 'All available puzzles complete!';
+  nextButton.dataset.nextDay = nextPuzzle ? String(nextPuzzle.day) : '';
   launchBurst();
 }
 function launchBurst() {
@@ -177,6 +186,10 @@ function launchBurst() {
 }
 document.getElementById('hint-button').addEventListener('click', () => { hintText.textContent = `Hint: ${activePuzzle.hint}`; hintText.hidden = false; });
 document.getElementById('submit-button').addEventListener('click', checkAnswer);
+document.getElementById('next-puzzle-button').addEventListener('click', () => {
+  const nextDay = Number(document.getElementById('next-puzzle-button').dataset.nextDay);
+  if (nextDay) openPuzzle(nextDay);
+});
 document.getElementById('modal-close').addEventListener('click', closePuzzle);
 backdrop.addEventListener('click', (event) => { if (event.target === backdrop) closePuzzle(); });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !backdrop.hidden) closePuzzle(); });
