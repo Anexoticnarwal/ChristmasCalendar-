@@ -6,7 +6,7 @@ const hintText = document.getElementById('hint-text');
 const factCard = document.getElementById('fact-card');
 const previewToggle = document.getElementById('preview-toggle');
 const STORAGE_KEY = 'winter-advent-calendar-v1';
-const GAME_LABELS = { scramble: 'WORD SCRAMBLE', trivia: 'WINTER TRIVIA', logic: 'MATH & LOGIC' };
+const GAME_LABELS = { scramble: 'WORD SCRAMBLE', trivia: 'WINTER TRIVIA', logic: 'BRAIN TEASER' };
 let state = loadState();
 let activePuzzle = null;
 let selectedLetters = [];
@@ -107,7 +107,7 @@ function renderGame() {
     return;
   }
   const label = document.createElement('label'); label.className = 'text-answer-label'; label.textContent = 'Your answer'; label.htmlFor = 'typed-answer';
-  const field = document.createElement('input'); field.className = 'answer-input numeric-input'; field.id = 'typed-answer'; field.type = 'text'; field.inputMode = 'numeric'; field.autocomplete = 'off'; field.setAttribute('aria-label', 'Enter your answer');
+  const field = document.createElement('input'); field.className = 'answer-input'; field.id = 'typed-answer'; field.type = 'text'; field.autocomplete = 'off'; field.setAttribute('aria-label', 'Enter your answer');
   field.addEventListener('keydown', (event) => { if (event.key === 'Enter') checkAnswer(); });
   label.appendChild(field); gameArea.appendChild(label);
 }
