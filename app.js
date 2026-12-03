@@ -1,189 +1,64 @@
-const calendar = document.getElementById('calendar');
-const backdrop = document.getElementById('modal-backdrop');
-const gameArea = document.getElementById('game-area');
-const feedback = document.getElementById('feedback');
-const hintText = document.getElementById('hint-text');
-const factCard = document.getElementById('fact-card');
-const previewToggle = document.getElementById('preview-toggle');
 const STORAGE_KEY = 'winter-advent-calendar-v1';
-const GAME_LABELS = { scramble: 'WORD SCRAMBLE', trivia: 'WINTER TRIVIA', logic: 'BRAIN TEASER' };
-let state = loadState();
-let activePuzzle = null;
-let selectedLetters = [];
-let toastTimer;
-let lastFocused = null;
+const PUZZLES = [
+  ['scramble','The Baker’s Winter Secret','Unscramble the spiced, honey-sweetened treat often shaped into little people and houses.','GINGERBREAD','Every letter is used once.'],
+  ['trivia','The Longest Night','What astronomical event brings the shortest day of the year to the Northern Hemisphere?','winter solstice','It happens in December.',['Winter solstice','The equinox','A lunar eclipse','The first frost']],
+  ['logic','A Map Without Roads','I have cities but no houses, forests but no trees, and rivers but no water. What am I?','map','You might unfold me.'],
+  ['scramble','A Deep Winter Rest','Unscramble the long seasonal state of inactivity some animals enter to conserve energy.','HIBERNATION','Every letter is used once.'],
+  ['trivia','The Evergreen Strategy','Why do many evergreen conifers lose less water in winter than broad-leaved trees?','waxy coating and small surface area','Think about the shape and coating of a needle.',['Waxy coating and small surface area','They produce heat from sunlight','Their roots stop taking in water','They replace every needle each week']],
+  ['logic','The Three Switches','Three switches are outside a closed room, and one controls a bulb inside. You may enter once. How can you identify the switch?','bulb temperature','Use both the bulb’s light and its warmth.'],
+  ['scramble','Ground That Never Thaws','Unscramble the layer of soil that stays frozen for at least two consecutive years.','PERMAFROST','Every letter is used once.'],
+  ['trivia','A Festival of Lights','During which Jewish festival is a candle added to the menorah on each of eight nights?','hanukkah','It is also spelled Chanukah.',['Hanukkah','Diwali','Kwanzaa','Nowruz']],
+  ['logic','Family by the Fireside','Two fathers and two sons share three mugs of cocoa, and each person gets one mug. How is that possible?','grandfather father grandson','There are three generations.'],
+  ['scramble','The Southern Ice Giant','Unscramble the continent that contains the South Pole and is covered mostly by ice.','ANTARCTICA','Every letter is used once.'],
+  ['trivia','Dancing Lights','What happens in Earth’s upper atmosphere to create auroras?','charged particles collide with gases','The particles come from the Sun.',['Charged particles collide with gases','Moonlight freezes in clouds','Ice crystals reflect city lights','Volcanoes release glowing dust']],
+  ['logic','The Snowy Cabin','A cabin has four walls, and every wall faces south. A bear walks past the cabin. What color is the bear?','white','The cabin is at the North Pole.'],
+  ['scramble','The Sound of the Season','Unscramble the small metal instruments that jingle when shaken or attached to a harness.','SLEIGH BELLS','Every letter is used once.'],
+  ['trivia','The Reindeer’s Cousin','What name is commonly used in North America for the same species known as reindeer in Europe and Asia?','caribou','It is a large member of the deer family.',['Caribou','Moose','Elk','Musk ox']],
+  ['logic','The Mislabeled Gift Boxes','Three boxes are labeled apples, oranges, and mixed. Every label is wrong. Which box should you draw from first to identify all three?','mixed','The box labeled “mixed” cannot be mixed.'],
+  ['scramble','A Wooden Stage Star','Unscramble the carved wooden toy soldier who comes to life in a famous Christmas ballet.','NUTCRACKER','Every letter is used once.'],
+  ['trivia','A Kwanzaa Symbol','What is the Swahili name for the candle holder used during Kwanzaa?','kinara','It holds seven candles.',['Kinara','Kikombe','Mkeka','Zawadi']],
+  ['logic','The Useful Towel','What gets wetter the more it does its job?','towel','You might reach for one after a bath.'],
+  ['scramble','A Drift in the Wind','Unscramble the bank of loose snow piled up by the wind.','SNOWDRIFT','Every letter is used once.'],
+  ['trivia','The Arctic Insulator','Which combination best explains how a polar bear stays warm in Arctic conditions?','dense fur and a thick layer of body fat','Think of insulation.',['Dense fur and a thick layer of body fat','Thin fur and long ears','A thick layer of feathers','Warm rocks under its paws']],
+  ['logic','A Day on the Calendar','Yesterday was two days before Thursday. What day is tomorrow?','thursday','Work out what day yesterday was.'],
+  ['scramble','A Winter Plant','Unscramble the evergreen plant whose red berries and glossy leaves are often used in seasonal decorations.','HOLLY','Every letter is used once.'],
+  ['trivia','The Yule Goat','The famous giant Yule Goat displayed each year is a holiday tradition from which country?','sweden','The country is in Scandinavia.',['Sweden','Spain','Canada','Japan']],
+  ['logic','The Vanishing Candle','You light a candle and leave it burning in a draft-free room. What happens to its length as the wax is used?','it gets shorter','The wax is consumed as it burns.'],
+  ['scramble','A Sweet Seasonal Drink','Unscramble the warm, spiced drink traditionally made by heating wine with fruit and spices.','MULLED WINE','Every letter is used once.'],
+  ['trivia','The Day After Christmas','Boxing Day is observed on December 26 in which of these countries?','canada','It is a Commonwealth country.',['Canada','Peru','Thailand','Egypt']],
+  ['logic','The Silent Bell','A bell rings six times in five seconds at an even pace. How many seconds does it take to ring twelve times?','11','Count the gaps between rings, not the rings.'],
+  ['scramble','The Frozen Landscape','Unscramble the treeless Arctic biome where the subsoil is often permanently frozen.','TUNDRA','Every letter is used once.'],
+  ['trivia','The Deer with Shovels','Which living deer species is the largest by body size?','moose','It has broad, flat antlers.',['Moose','Roe deer','Muntjac','White-tailed deer']],
+  ['logic','The Three Hats','Three people wear hats chosen from two red hats and one green hat. The back person sees two hats and says they do not know their color. The middle person also says they do not know. What color is the front hat?','red','If the front hat were green, the middle person could work out their own color.'],
+  ['scramble','The Midnight Moment','Unscramble the word for the lively event or observance marking a special occasion.','CELEBRATION','Every letter is used once.']
+].map((p,i)=>({day:i+1,type:p[0],title:p[1],prompt:p[2],answer:p[3],hint:p[4],options:p[5]||[]}));
 
-function loadState() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    return { completed: Array.isArray(saved.completed) ? saved.completed : [], opened: Array.isArray(saved.opened) ? saved.opened : [], preview: Boolean(saved.preview), streak: Number(saved.streak) || 0, lastCompletion: saved.lastCompletion || '' };
-  } catch (_) {
-    return { completed: [], opened: [], preview: false, streak: 0, lastCompletion: '' };
-  }
+const $ = (id) => document.getElementById(id);
+const calendar = $('calendar'), backdrop = $('modal-backdrop'), gameArea = $('game-area');
+let state = loadState(), activePuzzle = null, chosenLetters = [], previousFocus = null, toastTimer;
+function loadState(){
+  try { const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); return {completed:Array.isArray(s.completed)?s.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=31):[],opened:Array.isArray(s.opened)?s.opened:[],preview:Boolean(s.preview),streak:Number.isFinite(s.streak)?s.streak:0,lastCompletion:typeof s.lastCompletion==='string'?s.lastCompletion:''}; }
+  catch { return {completed:[],opened:[],preview:false,streak:0,lastCompletion:''}; }
 }
-function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-function localDateKey(date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
-function getUnlockedDay() {
-  const now = new Date();
-  return now.getMonth() === 11 ? now.getDate() : 1;
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch{showToast('Progress could not be saved in this browser.');}}
+function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function unlocked(day){const d=new Date();return state.preview||(d.getMonth()===11&&day<=d.getDate())||d.getMonth()!==11&&day===1;}
+function renderCalendar(){
+  calendar.replaceChildren();
+  for(const p of PUZZLES){const open=unlocked(p.day),done=state.completed.includes(p.day),b=document.createElement('button');b.type='button';b.className=`door ${open?'unlocked':'locked'}${done?' completed':''}`;b.setAttribute('aria-label',`Day ${p.day}${done?', completed':open?', open puzzle':', locked'}`);b.innerHTML=`<span class="door-number">${p.day}</span>${!open?'<span class="door-lock" aria-hidden="true">⌑</span>':''}${done?'<span class="door-badge" aria-hidden="true">✓</span>':''}`;b.addEventListener('click',()=>open?openPuzzle(p.day):showToast(`Wait until December ${p.day} to open this door!`));calendar.appendChild(b);}
+  $('progress-count').textContent=state.completed.length;$('streak-count').textContent=state.streak;$('preview-toggle').checked=state.preview;$('date-note').textContent=state.preview?'Preview mode: all doors are open':`Today: ${new Intl.DateTimeFormat(undefined,{month:'long',day:'numeric'}).format(new Date())}`;
 }
-function isUnlocked(day) { return state.preview || day <= getUnlockedDay(); }
-function renderCalendar() {
-  calendar.innerHTML = '';
-  PUZZLES.forEach((puzzle) => {
-    const unlocked = isUnlocked(puzzle.day);
-    const completed = state.completed.includes(puzzle.day);
-    const door = document.createElement('button');
-    door.type = 'button';
-    door.className = `door${unlocked ? ' unlocked' : ' locked'}${completed ? ' completed' : ''}${!state.preview && new Date().getMonth() === 11 && new Date().getDate() === puzzle.day ? ' today' : ''}`;
-    door.setAttribute('aria-label', `Day ${puzzle.day}${completed ? ', completed' : unlocked ? ', open puzzle' : ', locked'}`);
-    door.innerHTML = `<span class="door-number">${puzzle.day}</span>${!unlocked ? '<span class="door-lock" aria-hidden="true">⌑</span>' : ''}${completed ? '<span class="door-badge" aria-hidden="true">★</span>' : ''}`;
-    door.addEventListener('click', () => unlocked ? openPuzzle(puzzle.day) : showToast(`Wait until December ${puzzle.day} to open this door!`));
-    calendar.appendChild(door);
-  });
-  document.getElementById('progress-count').textContent = state.completed.length;
-  document.getElementById('streak-count').textContent = state.streak;
-  previewToggle.checked = state.preview;
-  const note = document.getElementById('date-note');
-  note.textContent = state.preview ? 'Preview mode: all doors are open' : `Today: ${new Intl.DateTimeFormat(undefined, { month: 'long', day: 'numeric' }).format(new Date())}`;
+function openPuzzle(day){activePuzzle=PUZZLES[day-1];previousFocus=document.activeElement;chosenLetters=[];state.opened=[...new Set([...state.opened,day])];saveState();$('day-pill').textContent=`DAY ${day}`;$('game-label').textContent=activePuzzle.type==='scramble'?'WORD SCRAMBLE':activePuzzle.type==='trivia'?'WINTER TRIVIA':'BRAIN TEASER';$('modal-title').textContent=activePuzzle.title;$('puzzle-prompt').textContent=activePuzzle.prompt;$('feedback').textContent='';$('feedback').className='feedback';$('hint-text').hidden=true;$('fact-card').hidden=true;$('hint-button').disabled=state.completed.includes(day);$('submit-button').disabled=state.completed.includes(day);$('submit-button').textContent=state.completed.includes(day)?'Already completed':'Check answer';renderGame();backdrop.hidden=false;document.body.classList.add('modal-open');$('modal-close').focus();}
+function renderGame(){gameArea.replaceChildren();if(activePuzzle.type==='trivia'){const group=document.createElement('div');group.className='answer-options';group.setAttribute('role','group');group.setAttribute('aria-label','Answer choices');const options=[...activePuzzle.options].sort(()=>Math.random()-.5);for(const option of options){const b=document.createElement('button');b.type='button';b.className='option-button';b.textContent=option;b.addEventListener('click',()=>{group.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');group.dataset.answer=option;});group.appendChild(b);}gameArea.appendChild(group);return;}
+  if(activePuzzle.type==='scramble'){const selected=document.createElement('div');selected.className='selected-word';selected.id='selected-word';selected.setAttribute('aria-label','Your answer');gameArea.appendChild(selected);const tiles=document.createElement('div');tiles.className='letter-tiles';tiles.id='letter-tiles';let letters=activePuzzle.answer.replace(/[^a-z]/gi,'').toUpperCase().split('').map((letter,id)=>({letter,id}));do{letters.sort(()=>Math.random()-.5);}while(letters.map(x=>x.letter).join('')===activePuzzle.answer.replace(/[^a-z]/gi,'').toUpperCase()&&letters.length>1);for(const item of letters){const b=document.createElement('button');b.type='button';b.className='letter-tile';b.textContent=item.letter;b.dataset.id=item.id;b.addEventListener('click',()=>{chosenLetters.push(item);b.disabled=true;b.classList.add('used');renderSelected();});tiles.appendChild(b);}gameArea.appendChild(tiles);const tools=document.createElement('div');tools.className='word-tools';const clear=document.createElement('button');clear.type='button';clear.className='button button-quiet';clear.textContent='Clear';clear.addEventListener('click',clearLetters);tools.appendChild(clear);gameArea.appendChild(tools);}
+  const label=document.createElement('label');label.className='text-answer-label';label.htmlFor='typed-answer';label.textContent='Your answer';const input=document.createElement('input');input.className='answer-input';input.id='typed-answer';input.type='text';input.autocomplete='off';input.setAttribute('aria-label','Enter your answer');input.addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer();});label.appendChild(input);gameArea.appendChild(label);
 }
-function openPuzzle(day) {
-  activePuzzle = PUZZLES[day - 1];
-  lastFocused = document.activeElement;
-  state.opened = [...new Set([...state.opened, day])];
-  saveState();
-  document.getElementById('day-pill').textContent = `DAY ${day}`;
-  document.getElementById('game-label').textContent = GAME_LABELS[activePuzzle.type];
-  document.getElementById('modal-title').textContent = activePuzzle.title;
-  document.getElementById('puzzle-prompt').textContent = activePuzzle.prompt;
-  feedback.textContent = '';
-  feedback.className = 'feedback';
-  hintText.hidden = true;
-  hintText.textContent = '';
-  factCard.hidden = true;
-  document.getElementById('hint-button').disabled = state.completed.includes(day);
-  document.getElementById('submit-button').textContent = state.completed.includes(day) ? 'Already completed' : 'Check answer';
-  document.getElementById('submit-button').disabled = state.completed.includes(day);
-  renderGame();
-  backdrop.hidden = false;
-  document.body.classList.add('modal-open');
-  document.getElementById('modal-close').focus();
-}
-function renderGame() {
-  gameArea.innerHTML = '';
-  if (activePuzzle.type === 'trivia') {
-    const options = document.createElement('div');
-    options.className = 'answer-options';
-    options.setAttribute('role', 'group');
-    options.setAttribute('aria-label', 'Answer choices');
-    activePuzzle.options.forEach((option) => {
-      const button = document.createElement('button');
-      button.type = 'button'; button.className = 'option-button'; button.textContent = option;
-      button.addEventListener('click', () => {
-        options.querySelectorAll('.option-button').forEach((item) => item.classList.remove('selected'));
-        button.classList.add('selected'); options.dataset.answer = option;
-      });
-      options.appendChild(button);
-    });
-    gameArea.appendChild(options);
-    return;
-  }
-  if (activePuzzle.type === 'scramble') {
-    selectedLetters = [];
-    const selected = document.createElement('div');
-    selected.className = 'selected-word'; selected.id = 'selected-word'; selected.setAttribute('aria-label', 'Your answer');
-    selected.innerHTML = '<span class="placeholder">Tap letters to build your answer</span>';
-    const tiles = document.createElement('div');
-    tiles.className = 'letter-tiles'; tiles.id = 'letter-tiles';
-    makeTiles(activePuzzle.scramble.split(/\s+/).map((letter, id) => ({ letter, id })), tiles);
-    const tools = document.createElement('div'); tools.className = 'word-tools';
-    const shuffle = document.createElement('button'); shuffle.type = 'button'; shuffle.className = 'button button-quiet'; shuffle.textContent = 'Shuffle'; shuffle.addEventListener('click', shuffleTiles);
-    const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'button button-quiet'; clear.textContent = 'Clear'; clear.addEventListener('click', clearTiles);
-    tools.append(shuffle, clear);
-    gameArea.append(selected, tiles, tools);
-    const input = document.createElement('label'); input.className = 'text-answer-label'; input.textContent = 'Or type your answer';
-    const field = document.createElement('input'); field.className = 'answer-input'; field.id = 'typed-answer'; field.type = 'text'; field.autocomplete = 'off'; field.setAttribute('aria-label', 'Type your answer');
-    input.appendChild(field); gameArea.appendChild(input);
-    return;
-  }
-  const label = document.createElement('label'); label.className = 'text-answer-label'; label.textContent = 'Your answer'; label.htmlFor = 'typed-answer';
-  const field = document.createElement('input'); field.className = 'answer-input'; field.id = 'typed-answer'; field.type = 'text'; field.autocomplete = 'off'; field.setAttribute('aria-label', 'Enter your answer');
-  field.addEventListener('keydown', (event) => { if (event.key === 'Enter') checkAnswer(); });
-  label.appendChild(field); gameArea.appendChild(label);
-}
-function makeTiles(items, container) {
-  container.innerHTML = '';
-  items.forEach(({ letter, id }) => {
-    const tile = document.createElement('button'); tile.type = 'button'; tile.className = 'letter-tile'; tile.textContent = letter; tile.dataset.id = id;
-    tile.setAttribute('aria-label', `Letter ${letter}`);
-    tile.addEventListener('click', () => {
-      selectedLetters.push({ letter, id }); tile.disabled = true; tile.classList.add('used'); renderSelected();
-    });
-    container.appendChild(tile);
-  });
-}
-function renderSelected() {
-  const box = document.getElementById('selected-word');
-  if (!box) return;
-  box.innerHTML = selectedLetters.length ? '' : '<span class="placeholder">Tap letters to build your answer</span>';
-  selectedLetters.forEach((item) => { const chip = document.createElement('span'); chip.className = 'selected-letter'; chip.textContent = item.letter; box.appendChild(chip); });
-}
-function clearTiles() {
-  selectedLetters = [];
-  document.querySelectorAll('.letter-tile').forEach((tile) => { tile.disabled = false; tile.classList.remove('used'); });
-  renderSelected();
-}
-function shuffleTiles() {
-  const items = activePuzzle.scramble.split(/\s+/).map((letter, id) => ({ letter, id }));
-  for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
-  clearTiles(); makeTiles(items, document.getElementById('letter-tiles'));
-}
-function normalize(value) { return value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, ''); }
-function checkAnswer() {
-  if (!activePuzzle || state.completed.includes(activePuzzle.day)) return;
-  let guess = '';
-  if (activePuzzle.type === 'trivia') guess = gameArea.querySelector('.answer-options').dataset.answer || '';
-  else if (activePuzzle.type === 'scramble') guess = document.getElementById('typed-answer').value.trim() || selectedLetters.map((item) => item.letter).join('');
-  else guess = document.getElementById('typed-answer').value.trim();
-  if (!guess) { feedback.textContent = 'Choose or enter an answer to give it a try!'; feedback.className = 'feedback gentle'; return; }
-  if (normalize(guess) === normalize(activePuzzle.answer)) completePuzzle();
-  else { feedback.textContent = 'Not quite—but you’re getting closer. Give it another try!'; feedback.className = 'feedback try-again'; }
-}
-function completePuzzle() {
-  const today = localDateKey(new Date());
-  if (!state.completed.includes(activePuzzle.day)) state.completed.push(activePuzzle.day);
-  if (state.lastCompletion !== today) {
-    const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
-    state.streak = state.lastCompletion === localDateKey(yesterday) ? state.streak + 1 : 1;
-    state.lastCompletion = today;
-  }
-  saveState(); renderCalendar();
-  feedback.textContent = 'Wonderful work—you got it!'; feedback.className = 'feedback correct';
-  document.getElementById('submit-button').disabled = true;
-  document.getElementById('submit-button').textContent = 'Solved!';
-  document.getElementById('hint-button').disabled = true;
-  factCard.textContent = `Did you know? ${activePuzzle.fact}`; factCard.hidden = false;
-  launchBurst();
-}
-function launchBurst() {
-  const burst = document.getElementById('burst'); burst.innerHTML = '';
-  const symbols = ['✦', '❄', '✧', '•'];
-  for (let i = 0; i < 24; i++) {
-    const piece = document.createElement('span'); piece.textContent = symbols[i % symbols.length];
-    piece.style.setProperty('--x', `${Math.random() * 100 - 50}px`); piece.style.setProperty('--y', `${Math.random() * -150 - 30}px`); piece.style.setProperty('--delay', `${Math.random() * 0.25}s`);
-    burst.appendChild(piece);
-  }
-  burst.classList.remove('active'); void burst.offsetWidth; burst.classList.add('active');
-}
-document.getElementById('hint-button').addEventListener('click', () => { hintText.textContent = `Hint: ${activePuzzle.hint}`; hintText.hidden = false; });
-document.getElementById('submit-button').addEventListener('click', checkAnswer);
-document.getElementById('modal-close').addEventListener('click', closePuzzle);
-backdrop.addEventListener('click', (event) => { if (event.target === backdrop) closePuzzle(); });
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !backdrop.hidden) closePuzzle(); });
-function closePuzzle() { backdrop.hidden = true; document.body.classList.remove('modal-open'); if (lastFocused) lastFocused.focus(); }
-previewToggle.addEventListener('change', () => { state.preview = previewToggle.checked; saveState(); renderCalendar(); showToast(state.preview ? 'Preview mode on—every day is unlocked!' : 'Preview mode off. Enjoy your calendar!'); });
-function showToast(message) {
-  const toast = document.getElementById('toast'); toast.textContent = message; toast.classList.add('visible');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('visible'), 3200);
-}
+function renderSelected(){const box=$('selected-word');if(!box)return;box.replaceChildren();if(!chosenLetters.length){const span=document.createElement('span');span.className='placeholder';span.textContent='Tap letters to build your answer';box.appendChild(span);return;}chosenLetters.forEach((item,index)=>{const b=document.createElement('button');b.type='button';b.className='selected-letter selected-letter-button';b.textContent=item.letter;b.setAttribute('aria-label',`Remove letter ${item.letter}`);b.addEventListener('click',()=>{chosenLetters.splice(index,1);const tile=document.querySelector(`.letter-tile[data-id="${item.id}"]`);if(tile){tile.disabled=false;tile.classList.remove('used');}renderSelected();});box.appendChild(b);});}
+function clearLetters(){chosenLetters=[];document.querySelectorAll('.letter-tile').forEach(b=>{b.disabled=false;b.classList.remove('used');});renderSelected();}
+function normalize(v){return String(v).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');}
+function checkAnswer(){if(!activePuzzle||state.completed.includes(activePuzzle.day))return;let guess=activePuzzle.type==='trivia'?gameArea.querySelector('.answer-options')?.dataset.answer||'':$('typed-answer')?.value.trim()||'';if(activePuzzle.type==='scramble'&&!guess)guess=chosenLetters.map(x=>x.letter).join('');if(!guess){$('feedback').textContent='Choose or enter an answer to give it a try!';$('feedback').className='feedback gentle';return;}const accepted=[activePuzzle.answer,...(activePuzzle.acceptedAnswers||[])];if(accepted.some(a=>normalize(a)===normalize(guess))){completePuzzle();return;}$('feedback').textContent='Not quite—but you’re getting closer. Give it another try!';$('feedback').className='feedback try-again';}
+function completePuzzle(){if(!activePuzzle||state.completed.includes(activePuzzle.day))return;const today=dateKey(new Date()),yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);state.completed.push(activePuzzle.day);if(state.lastCompletion!==today){state.streak=state.lastCompletion===dateKey(yesterday)?state.streak+1:1;state.lastCompletion=today;}saveState();renderCalendar();$('feedback').textContent='Wonderful work—you got it!';$('feedback').className='feedback correct';$('submit-button').disabled=true;$('submit-button').textContent='Solved!';$('hint-button').disabled=true;$('fact-card').textContent='Keep your winter curiosity glowing!';$('fact-card').hidden=false;}
+function closePuzzle(){backdrop.hidden=true;document.body.classList.remove('modal-open');if(previousFocus)previousFocus.focus();}
+function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('visible'),3200);}
+$('hint-button').addEventListener('click',()=>{if(!activePuzzle)return;$('hint-text').textContent=`Hint: ${activePuzzle.hint||'Try looking at the clue again.'}`;$('hint-text').hidden=false;});$('submit-button').addEventListener('click',checkAnswer);$('modal-close').addEventListener('click',closePuzzle);backdrop.addEventListener('click',e=>{if(e.target===backdrop)closePuzzle();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!backdrop.hidden)closePuzzle();});$('preview-toggle').addEventListener('change',()=>{state.preview=$('preview-toggle').checked;saveState();renderCalendar();showToast(state.preview?'Preview mode on—every day is unlocked!':'Preview mode off.');});
 renderCalendar();
