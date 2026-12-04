@@ -19,6 +19,7 @@ function dateKey(date){return`${date.getFullYear()}-${String(date.getMonth()+1).
 function unlocked(day){const now=new Date();return state.preview||now.getMonth()!==11||day<=now.getDate();}
 function showToast(message){const toast=$('toast');toast.textContent=message;toast.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('visible'),3200);}
 function setFeedback(message,kind){$('feedback').textContent=message;$('feedback').className=`feedback ${kind}`;}
+function shuffle(items){const result=[...items];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
 
 function renderCalendar(){
   calendar.replaceChildren();
@@ -36,7 +37,8 @@ function renderCalendar(){
 function openPuzzle(day){
   activePuzzle=puzzles.find(item=>item.day===day);if(!activePuzzle)return;
   previousFocus=document.activeElement;chosenLetters=[];state.opened=[...new Set([...state.opened,day])];saveState();
-  $('day-pill').textContent=`DAY ${day}`;$('game-label').textContent=activePuzzle.type==='unscramble'?'WORD SCRAMBLE':activePuzzle.type==='multiple_choice'?'HOLIDAY TRIVIA':activePuzzle.type==='message'?'A CHRISTMAS GREETING':'BRAIN TEASER';
+  $('day-pill').textContent=`DAY ${day}`;
+  $('game-label').textContent=activePuzzle.type==='unscramble'?'WORD SCRAMBLE':activePuzzle.type==='multiple_choice'?'HOLIDAY TRIVIA':activePuzzle.type==='message'?'A CHRISTMAS GREETING':'BRAIN TEASER';
   $('modal-title').textContent='';$('modal-title').hidden=true;
   $('puzzle-prompt').textContent=activePuzzle.question||'';$('puzzle-prompt').hidden=activePuzzle.type==='message';
   $('feedback').textContent='';$('feedback').className='feedback';$('hint-text').hidden=true;$('fact-card').hidden=true;
@@ -53,8 +55,10 @@ function renderGame(){
   }
   if(activePuzzle.type==='multiple_choice'){
     const group=document.createElement('div');group.className='answer-options';group.setAttribute('role','group');group.setAttribute('aria-label','Answer choices');
-    const choices=[...activePuzzle.choices];for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
-    for(const choice of choices){const button=document.createElement('button');button.type='button';button.className='option-button';button.textContent=choice;button.addEventListener('click',()=>{group.querySelectorAll('button').forEach(item=>item.classList.remove('selected'));button.classList.add('selected');group.dataset.answer=choice;});group.appendChild(button);}
+    for(const choice of shuffle(activePuzzle.choices)){
+      const button=document.createElement('button');button.type='button';button.className='option-button';button.textContent=choice;
+      button.addEventListener('click',()=>{group.querySelectorAll('button').forEach(item=>item.classList.remove('selected'));button.classList.add('selected');group.dataset.answer=choice;});group.appendChild(button);
+    }
     gameArea.appendChild(group);return;
   }
   if(activePuzzle.type==='unscramble'){
@@ -63,9 +67,10 @@ function renderGame(){
     const letters=activePuzzle.scrambled.replace(/\s/g,'').split('').map((letter,id)=>({letter,id}));
     for(const item of letters){const button=document.createElement('button');button.type='button';button.className='letter-tile';button.textContent=item.letter;button.dataset.id=item.id;button.addEventListener('click',()=>{chosenLetters.push(item);button.disabled=true;button.classList.add('used');renderSelected();});tiles.appendChild(button);}
     gameArea.appendChild(tiles);
-    const tools=document.createElement('div');tools.className='word-tools';const clear=document.createElement('button');clear.type='button';clear.className='button button-quiet';clear.textContent='Clear';clear.addEventListener('click',clearLetters);tools.appendChild(clear);gameArea.appendChild(tools);renderSelected();
+    const tools=document.createElement('div');tools.className='word-tools';const clear=document.createElement('button');clear.type='button';clear.className='button button-quiet';clear.textContent='Clear';clear.addEventListener('click',clearLetters);tools.appendChild(clear);gameArea.appendChild(tools);renderSelected();return;
   }
-  const label=document.createElement('label');label.className='text-answer-label';label.htmlFor='typed-answer';label.textContent='Your answer';const input=document.createElement('input');input.className='answer-input';input.id='typed-answer';input.type='text';input.autocomplete='off';input.setAttribute('aria-label','Enter your answer');input.addEventListener('keydown',event=>{if(event.key==='Enter')checkAnswer();});label.appendChild(input);gameArea.appendChild(label);
+  const label=document.createElement('label');label.className='text-answer-label';label.htmlFor='typed-answer';label.textContent='Your answer';
+  const input=document.createElement('input');input.className='answer-input';input.id='typed-answer';input.type='text';input.autocomplete='off';input.setAttribute('aria-label','Enter your answer');input.addEventListener('keydown',event=>{if(event.key==='Enter')checkAnswer();});label.appendChild(input);gameArea.appendChild(label);
 }
 function renderSelected(){
   const box=$('selected-word');if(!box)return;box.replaceChildren();
@@ -73,13 +78,14 @@ function renderSelected(){
   chosenLetters.forEach((item,index)=>{const button=document.createElement('button');button.type='button';button.className='selected-letter selected-letter-button';button.textContent=item.letter;button.setAttribute('aria-label',`Remove letter ${item.letter}`);button.addEventListener('click',()=>{chosenLetters.splice(index,1);const tile=document.querySelector(`.letter-tile[data-id="${item.id}"]`);if(tile){tile.disabled=false;tile.classList.remove('used');}renderSelected();});box.appendChild(button);});
 }
 function clearLetters(){chosenLetters=[];document.querySelectorAll('.letter-tile').forEach(button=>{button.disabled=false;button.classList.remove('used');});renderSelected();}
-function normalizeAnswer(value){return String(value??'').trim().toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^[\s.,!?;:'"()[\]{}-]*(?:a|an|the)\b\s*/i,'').replace(/[^a-z0-9]/g,'');}
+function normalizeAnswer(value){
+  return String(value??'').trim().toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^[\s.,!?;:'"()[\]{}-]+|[\s.,!?;:'"()[\]{}-]+$/g,'').replace(/^(?:a|an|the)\b\s*/,'').replace(/[^a-z0-9]/g,'');
+}
 function checkAnswer(){
   if(!activePuzzle||state.completed.includes(activePuzzle.day))return;
   if(activePuzzle.type==='message'){completePuzzle('Merry Christmas!');return;}
-  let guess=activePuzzle.type==='multiple_choice'?gameArea.querySelector('.answer-options')?.dataset.answer||'':$('typed-answer')?.value.trim()||'';
-  if(activePuzzle.type==='unscramble'&&!guess)guess=chosenLetters.map(item=>item.letter).join('');
-  if(!guess){setFeedback('Choose or enter an answer to give it a try!','gentle');return;}
+  let guess=activePuzzle.type==='multiple_choice'?gameArea.querySelector('.answer-options')?.dataset.answer||'':activePuzzle.type==='unscramble'?chosenLetters.map(item=>item.letter).join(''):$('typed-answer')?.value||'';
+  if(!guess.trim()){setFeedback('Choose or enter an answer to give it a try!','gentle');return;}
   const accepted=[activePuzzle.answer,...(activePuzzle.acceptableAnswers||[])];
   if(accepted.some(answer=>normalizeAnswer(answer)===normalizeAnswer(guess)))completePuzzle();else setFeedback('Not quite—but you’re getting closer. Give it another try!','try-again');
 }
@@ -99,9 +105,15 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!backdrop.h
 $('preview-toggle').addEventListener('change',()=>{state.preview=$('preview-toggle').checked;saveState();renderCalendar();showToast(state.preview?'Preview mode on—every day is unlocked!':'Preview mode off.');});
 async function initialize(){
   try{
-    const response=await fetch('puzzles.json?v=20261204-32');if(!response.ok)throw new Error(`Puzzle data request failed: ${response.status}`);
+    const response=await fetch('puzzles.json?v=20261204-33');if(!response.ok)throw new Error(`Puzzle data request failed: ${response.status}`);
     puzzles=await response.json();
-    if(puzzles.length!==31||puzzles.some((puzzle,index)=>puzzle.day!==index+1))throw new Error('Puzzle data must contain exactly 31 consecutively numbered days.');
+    const types=new Set(['unscramble','multiple_choice','riddle','message']);
+    if(puzzles.length!==31||puzzles.some((puzzle,index)=>puzzle.day!==index+1||!types.has(puzzle.type)))throw new Error('Puzzle data must contain exactly 31 consecutively numbered supported puzzle days.');
+    for(const puzzle of puzzles){
+      if(puzzle.type==='multiple_choice'&&(!Array.isArray(puzzle.choices)||puzzle.choices.length!==4||!puzzle.choices.includes(puzzle.answer)))throw new Error(`Invalid choices for day ${puzzle.day}.`);
+      if(puzzle.type==='unscramble'&&(!puzzle.scrambled||normalizeAnswer(puzzle.scrambled)===normalizeAnswer(puzzle.answer)))throw new Error(`Invalid scramble for day ${puzzle.day}.`);
+      if(puzzle.type==='message'&&(puzzle.day!==25||puzzle.question!==null||puzzle.answer!==null||!puzzle.message))throw new Error('Invalid greeting card entry.');
+    }
     renderCalendar();
   }catch(error){console.error(error);showToast('The calendar could not load its puzzle data. Please refresh the page.');}
 }
