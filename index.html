@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#143627">
   <meta name="description" content="Open a festive daily door and solve a winter puzzle in the Christmas Advent Calendar.">
   <title>Christmas Advent Calendar</title>
-  <link rel="stylesheet" href="styles.css?v=20261204-33">
-  <script src="app.js?v=20261204-33" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261204-34">
+  <script src="app.js?v=20261204-34" defer></script>
 </head>
 <body>
   <div class="snow" aria-hidden="true"></div>
@@ -18,10 +18,13 @@
       <p class="intro">Open a door, discover something new, and let the winter fun begin.</p>
       <div class="progress-card" aria-live="polite"><span class="progress-icon" aria-hidden="true">✦</span><span><strong id="progress-count">0</strong> of 31 completed</span><span class="progress-divider" aria-hidden="true"></span><span>🔥 <strong id="streak-count">0</strong> day streak</span></div>
     </header>
-    <section class="calendar-section" aria-labelledby="calendar-heading"><div class="section-heading"><div><p class="eyebrow">December 1 — 31</p><h2 id="calendar-heading">Your daily surprises</h2></div><p class="date-note" id="date-note"></p></div><div class="calendar-grid" id="calendar" aria-label="Advent calendar doors"></div></section>
+    <section class="calendar-section" aria-labelledby="calendar-heading">
+      <div class="section-heading"><div><p class="eyebrow">December 1 — 31</p><h2 id="calendar-heading">Your daily surprises</h2></div><p class="date-note" id="date-note"></p></div>
+      <div class="calendar-grid" id="calendar" aria-label="Advent calendar doors"></div>
+    </section>
     <footer class="site-footer"><p>Made for curious minds and cozy winter days <span aria-hidden="true">❄</span></p><label class="preview-control" for="preview-toggle"><span>Preview / Unlock All Days</span><input id="preview-toggle" type="checkbox"></label></footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="modal-backdrop" id="modal-backdrop" hidden><section class="puzzle-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="puzzle-prompt"><button class="modal-close" id="modal-close" type="button" aria-label="Close puzzle">×</button><p class="day-pill" id="day-pill"></p><p class="game-label" id="game-label"></p><h2 id="modal-title" hidden></h2><p class="puzzle-prompt" id="puzzle-prompt"></p><div id="game-area"></div><p class="feedback" id="feedback" aria-live="polite"></p><p id="hint-text" hidden></p><div class="fact-card" id="fact-card" hidden></div><div id="burst" aria-hidden="true"></div><div class="modal-actions"><button class="button button-quiet" id="hint-button" type="button">Hint</button><button class="button" id="submit-button" type="button">Check answer</button></div></section></div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden><section class="puzzle-modal" id="modal-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="puzzle-prompt"><button class="modal-close" id="modal-close" type="button" aria-label="Close puzzle">×</button><p class="day-pill" id="day-pill"></p><p class="game-label" id="game-label"></p><h2 id="modal-title"></h2><p class="puzzle-prompt" id="puzzle-prompt"></p><div id="game-area"></div><p class="feedback" id="feedback" aria-live="polite"></p><p id="hint-text" hidden></p><div class="fact-card" id="fact-card" hidden></div><div id="burst" aria-hidden="true"></div><div class="modal-actions"><button class="button button-quiet" id="hint-button" type="button">Hint</button><button class="button" id="submit-button" type="button">Check answer</button></div></section></div>
 </body>
 </html>

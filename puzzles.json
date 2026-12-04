@@ -1,258 +1,33 @@
 [
-  {
-    "day": 1,
-    "type": "unscramble",
-    "question": "Unscramble the spiced, honey-sweetened treat often shaped into people and houses.",
-    "scrambled": "DRAEGBRNEIG",
-    "answer": "gingerbread",
-    "acceptableAnswers": ["ginger bread"],
-    "hint": "It is a festive baked treat made with warming spices."
-  },
-  {
-    "day": 2,
-    "type": "multiple_choice",
-    "question": "What astronomical event brings the shortest day of the year to the Northern Hemisphere?",
-    "answer": "Winter solstice",
-    "choices": ["Equinox", "Winter solstice", "Solar eclipse", "Meteor shower"],
-    "hint": "It marks the turning point after which daylight gradually increases."
-  },
-  {
-    "day": 3,
-    "type": "riddle",
-    "question": "I drift from winter clouds, and no two of my delicate crystal patterns are exactly alike. What am I?",
-    "answer": "snowflake",
-    "acceptableAnswers": ["a snowflake", "snow crystal", "ice crystal"],
-    "hint": "Think of a tiny piece of frozen precipitation."
-  },
-  {
-    "day": 4,
-    "type": "unscramble",
-    "question": "Unscramble the long seasonal state of inactivity some animals enter to conserve energy.",
-    "scrambled": "NTOHRAEIBNI",
-    "answer": "hibernation",
-    "acceptableAnswers": ["winter sleep"],
-    "hint": "Bears are often associated with this seasonal behavior."
-  },
-  {
-    "day": 5,
-    "type": "multiple_choice",
-    "question": "Which country started the tradition of bringing evergreen Christmas trees indoors?",
-    "answer": "Germany",
-    "choices": ["Germany", "Norway", "England", "United States"],
-    "hint": "The tradition is associated with a country in Central Europe."
-  },
-  {
-    "day": 6,
-    "type": "multiple_choice",
-    "question": "Who commissioned the first commercial Christmas card in 1843?",
-    "answer": "Sir Henry Cole",
-    "choices": ["Sir Henry Cole", "Charles Dickens", "Prince Albert", "William Morris"],
-    "hint": "He was a British civil servant and arts promoter who helped organize the Great Exhibition."
-  },
-  {
-    "day": 7,
-    "type": "unscramble",
-    "question": "Unscramble the layer of soil that stays frozen for at least two consecutive years.",
-    "scrambled": "PERMAFROST",
-    "answer": "permafrost",
-    "acceptableAnswers": ["perma frost"],
-    "hint": "The term combines an idea of permanence with frozen ground."
-  },
-  {
-    "day": 8,
-    "type": "multiple_choice",
-    "question": "During which Jewish festival is a candle added to the menorah on each of eight nights?",
-    "answer": "Hanukkah",
-    "choices": ["Hanukkah", "Diwali", "Kwanzaa", "Nowruz"],
-    "hint": "The celebration is also known as the Festival of Lights."
-  },
-  {
-    "day": 9,
-    "type": "riddle",
-    "question": "Ava, Ben, and Chloe race to deliver presents. Ava is not the fastest, and Ben finishes after Ava. Assuming there are no ties, who finishes first?",
-    "answer": "Chloe",
-    "acceptableAnswers": ["Chloe the elf"],
-    "hint": "Ava must be ahead of Ben, but cannot be in first place."
-  },
-  {
-    "day": 10,
-    "type": "unscramble",
-    "question": "Unscramble the continent that contains the South Pole.",
-    "scrambled": "TACRANITCA",
-    "answer": "antarctica",
-    "acceptableAnswers": [],
-    "hint": "It is the southernmost continent, largely covered by ice."
-  },
-  {
-    "day": 11,
-    "type": "multiple_choice",
-    "question": "What happens in Earth’s upper atmosphere to create auroras?",
-    "answer": "Charged particles collide with gases",
-    "choices": ["Moonlight freezes in clouds", "Charged particles collide with gases", "Ice crystals reflect city lights", "Volcanoes release glowing dust"],
-    "hint": "The process begins with energetic particles from the Sun."
-  },
-  {
-    "day": 12,
-    "type": "riddle",
-    "question": "A cabin has four walls, and every wall faces south. What color would a polar bear seen walking past it appear to be?",
-    "answer": "white",
-    "acceptableAnswers": ["white-colored", "white coloured"],
-    "hint": "First work out where on Earth a building could have all its walls face south."
-  },
-  {
-    "day": 13,
-    "type": "unscramble",
-    "question": "Unscramble the small metal instruments that jingle on a harness.",
-    "scrambled": "GHLSEI LSEBL",
-    "answer": "sleigh bells",
-    "acceptableAnswers": ["sleighbell", "sleighbells"],
-    "hint": "They make a bright jingling sound as a horse-drawn ride moves."
-  },
-  {
-    "day": 14,
-    "type": "multiple_choice",
-    "question": "What name is commonly used in North America for the species known as reindeer in Europe and Asia?",
-    "answer": "Caribou",
-    "choices": ["Caribou", "Elk", "Moose", "Muntjac"],
-    "hint": "It is a large member of the deer family."
-  },
-  {
-    "day": 15,
-    "type": "riddle",
-    "question": "Three gift boxes are labeled “For Ava,” “For Ben,” and “For Both.” One holds gifts only for Ava, one only for Ben, and one gifts for both. Every label is wrong. From which labeled box should you first take one gift to identify all three boxes?",
-    "answer": "For Both",
-    "acceptableAnswers": ["the for both box", "box labeled for both", "Ava and Ben", "the Ava and Ben box", "both"],
-    "hint": "Start with the box whose incorrect label rules out one of the three possible contents."
-  },
-  {
-    "day": 16,
-    "type": "unscramble",
-    "question": "Unscramble the carved wooden figure who comes to life in a famous Christmas ballet.",
-    "scrambled": "KRCNTAUCRE",
-    "answer": "nutcracker",
-    "acceptableAnswers": ["the nutcracker"],
-    "hint": "The ballet shares its name with a tool used to crack a hard-shelled snack."
-  },
-  {
-    "day": 17,
-    "type": "multiple_choice",
-    "question": "What is the Swahili name for the candle holder used during Kwanzaa?",
-    "answer": "Kinara",
-    "choices": ["Kinara", "Kikombe", "Mkeka", "Zawadi"],
-    "hint": "The word names the stand that holds the holiday candles."
-  },
-  {
-    "day": 18,
-    "type": "riddle",
-    "question": "I have a neck with no head, two arms with no hands, and I keep you warm in the winter chill. What am I?",
-    "answer": "Sweater",
-    "acceptableAnswers": ["a sweater", "coat", "a coat", "jacket", "jumper"],
-    "hint": "You can pull it over your head and wear it over a shirt."
-  },
-  {
-    "day": 19,
-    "type": "riddle",
-    "question": "I pull Santa’s sleigh on Christmas Eve, yet I share my name with the winged mascot of a February holiday. Which reindeer am I?",
-    "answer": "Cupid",
-    "acceptableAnswers": ["cupid"],
-    "hint": "Think of Valentine’s Day and a bow and arrow."
-  },
-  {
-    "day": 20,
-    "type": "multiple_choice",
-    "question": "What color is a polar bear’s skin underneath its white fur?",
-    "answer": "Black",
-    "choices": ["Black", "Pink", "White", "Gray"],
-    "hint": "It is a very dark color that absorbs sunlight."
-  },
-  {
-    "day": 21,
-    "type": "riddle",
-    "question": "In the traditional song, what is given on the fifth day of Christmas?",
-    "answer": "Five golden rings",
-    "acceptableAnswers": ["5 golden rings", "golden rings"],
-    "hint": "The gift is jewelry, and the number is the day of the song."
-  },
-  {
-    "day": 22,
-    "type": "riddle",
-    "question": "I grow downward without roots, shine like glass in the sun, and vanish without a trace when the weather turns warm. What am I?",
-    "answer": "Icicle",
-    "acceptableAnswers": ["icicle", "an icicle", "icicles"],
-    "hint": "I hang from roof gutters and tree branches after a freeze."
-  },
-  {
-    "day": 23,
-    "type": "multiple_choice",
-    "question": "The famous giant Yule figure displayed each December is a holiday tradition from which country?",
-    "answer": "Sweden",
-    "choices": ["Sweden", "Spain", "Canada", "Japan"],
-    "hint": "The tradition comes from Scandinavia."
-  },
-  {
-    "day": 24,
-    "type": "unscramble",
-    "question": "Unscramble the spiced, warm beverage traditionally served in mugs at European winter markets.",
-    "scrambled": "DLELMU IENW",
-    "answer": "mulled wine",
-    "acceptableAnswers": ["mulledwine"],
-    "hint": "It is made by gently heating wine with fruit and warming spices."
-  },
-  {
-    "day": 25,
-    "type": "message",
-    "question": null,
-    "answer": null,
-    "message": "Merry Christmas Donny!"
-  },
-  {
-    "day": 26,
-    "type": "unscramble",
-    "question": "Unscramble the German Christmas loaf traditionally studded with dried fruit and dusted with powdered sugar.",
-    "scrambled": "LTSNOEL",
-    "answer": "stollen",
-    "acceptableAnswers": ["christmas stollen"],
-    "hint": "It shares its name with a tunnel, though it is a festive baked loaf."
-  },
-  {
-    "day": 27,
-    "type": "multiple_choice",
-    "question": "The wise men brought gold, frankincense, and which third gift to the child?",
-    "answer": "Myrrh",
-    "choices": ["Myrrh", "Silver", "Silk", "Olives"],
-    "hint": "It is an aromatic resin used in perfume and incense."
-  },
-  {
-    "day": 28,
-    "type": "multiple_choice",
-    "question": "Where did the holiday name “Boxing Day” originally come from?",
-    "answer": "Charity alms boxes and servant gifts",
-    "choices": ["Charity alms boxes and servant gifts", "Traditional championship boxing matches", "Returning unwanted gifts in boxes", "Packing up Christmas decorations"],
-    "hint": "The name refers to charitable collections and a custom of giving to household staff."
-  },
-  {
-    "day": 29,
-    "type": "riddle",
-    "question": "A Christmas bell rings six times in five seconds at an even pace. How many seconds does it take to ring twelve times?",
-    "answer": "11",
-    "acceptableAnswers": ["11 seconds", "eleven", "eleven seconds"],
-    "hint": "Count the intervals between the first and last ring."
-  },
-  {
-    "day": 30,
-    "type": "unscramble",
-    "question": "Unscramble the icy region at the top of the world where Santa’s workshop is traditionally imagined.",
-    "scrambled": "TICRAC",
-    "answer": "arctic",
-    "acceptableAnswers": ["the arctic"],
-    "hint": "It names Earth’s northern polar region."
-  },
-  {
-    "day": 31,
-    "type": "multiple_choice",
-    "question": "What does the Scottish New Year's Eve song title “Auld Lang Syne” literally translate to?",
-    "answer": "Old long since (days gone by)",
-    "choices": ["Old long since (days gone by)", "Happy New Year to all", "Midnight bells ringing", "Cheers to good fortune"],
-    "hint": "The Scots phrase asks us to remember times that have passed."
-  }
+  {"day":1,"type":"unscramble","question":"Unscramble the spiced, honey-sweetened treat often shaped into people and houses.","scrambled":"DRAEGBRNEIG","answer":"gingerbread","acceptableAnswers":["ginger bread"],"hint":"It is a festive baked treat made with warming spices."},
+  {"day":2,"type":"multiple_choice","question":"What astronomical event brings the shortest day of the year to the Northern Hemisphere?","answer":"Winter solstice","choices":["Equinox","Winter solstice","Solar eclipse","Meteor shower"],"hint":"It marks the turning point after which daylight gradually increases."},
+  {"day":3,"type":"riddle","question":"I drift from winter clouds, and no two of my delicate crystal patterns are exactly alike. What am I?","answer":"snowflake","acceptableAnswers":["a snowflake","snow crystal","ice crystal"],"hint":"Think of a tiny piece of frozen precipitation."},
+  {"day":4,"type":"unscramble","question":"Unscramble the long seasonal state of inactivity some animals enter to conserve energy.","scrambled":"NTOHRAEIBNI","answer":"hibernation","acceptableAnswers":["winter sleep"],"hint":"Bears are often associated with this seasonal behavior."},
+  {"day":5,"type":"multiple_choice","question":"Which country started the tradition of bringing evergreen Christmas trees indoors?","answer":"Germany","choices":["Germany","Norway","England","United States"],"hint":"The tradition is associated with a country in Central Europe."},
+  {"day":6,"type":"multiple_choice","question":"Who commissioned the first commercial Christmas card in 1843?","answer":"Sir Henry Cole","choices":["Sir Henry Cole","Charles Dickens","Prince Albert","William Morris"],"hint":"He was a British civil servant and arts promoter who helped organize the Great Exhibition."},
+  {"day":7,"type":"unscramble","question":"Unscramble the layer of soil that stays frozen for at least two consecutive years.","scrambled":"FROSTPERMA","answer":"permafrost","acceptableAnswers":["perma frost"],"hint":"The term combines an idea of permanence with frozen ground."},
+  {"day":8,"type":"multiple_choice","question":"During which Jewish festival is a candle added to the menorah on each of eight nights?","answer":"Hanukkah","choices":["Hanukkah","Diwali","Kwanzaa","Nowruz"],"hint":"The celebration is also known as the Festival of Lights."},
+  {"day":9,"type":"riddle","question":"Ava, Ben, and Chloe race to deliver presents. Ava is not the fastest, and Ben finishes after Ava. Assuming there are no ties, who finishes first?","answer":"Chloe","acceptableAnswers":["Chloe the elf"],"hint":"Ava must be ahead of Ben, but cannot be in first place."},
+  {"day":10,"type":"unscramble","question":"Unscramble the continent that contains the South Pole.","scrambled":"TACRANITCA","answer":"antarctica","acceptableAnswers":[],"hint":"It is the southernmost continent, largely covered by ice."},
+  {"day":11,"type":"multiple_choice","question":"What happens in Earth’s upper atmosphere to create auroras?","answer":"Charged particles collide with gases","choices":["Moonlight freezes in clouds","Charged particles collide with gases","Ice crystals reflect city lights","Volcanoes release glowing dust"],"hint":"The process begins with energetic particles from the Sun."},
+  {"day":12,"type":"riddle","question":"A cabin has four walls, and every wall faces south. What color would a polar bear seen walking past it appear to be?","answer":"white","acceptableAnswers":["white-colored","white coloured"],"hint":"First work out where on Earth a building could have all its walls face south."},
+  {"day":13,"type":"unscramble","question":"Unscramble the small metal instruments that jingle on a harness.","scrambled":"GHLSEI LSEBL","answer":"sleigh bells","acceptableAnswers":["sleighbell","sleighbells"],"hint":"They make a bright jingling sound as a horse-drawn ride moves."},
+  {"day":14,"type":"multiple_choice","question":"What name is commonly used in North America for the species known as reindeer in Europe and Asia?","answer":"Caribou","choices":["Caribou","Elk","Moose","Muntjac"],"hint":"It is a large member of the deer family."},
+  {"day":15,"type":"riddle","question":"Three gift boxes are labeled “For Ava,” “For Ben,” and “For Both.” One holds gifts only for Ava, one only for Ben, and one gifts for both. Every label is wrong. From which labeled box should you first take one gift to identify all three boxes?","answer":"For Both","acceptableAnswers":["the for both box","box labeled for both","Ava and Ben","the Ava and Ben box","both"],"hint":"Start with the box whose incorrect label rules out one of the three possible contents."},
+  {"day":16,"type":"unscramble","question":"Unscramble the carved wooden figure who comes to life in a famous Christmas ballet.","scrambled":"KRCNTAUCRE","answer":"nutcracker","acceptableAnswers":["the nutcracker"],"hint":"The ballet shares its name with a tool used to crack a hard-shelled snack."},
+  {"day":17,"type":"multiple_choice","question":"What is the Swahili name for the candle holder used during Kwanzaa?","answer":"Kinara","choices":["Kinara","Kikombe","Mkeka","Zawadi"],"hint":"The word names the stand that holds the holiday candles."},
+  {"day":18,"type":"riddle","question":"I have a neck with no head, two arms with no hands, and I keep you warm in the winter chill. What am I?","answer":"Sweater","acceptableAnswers":["a sweater","coat","a coat","jacket","jumper"],"hint":"You can pull it over your head and wear it over a shirt."},
+  {"day":19,"type":"riddle","question":"I pull Santa’s sleigh on Christmas Eve, yet I share my name with the winged mascot of a February holiday. Which reindeer am I?","answer":"Cupid","acceptableAnswers":["cupid"],"hint":"Think of Valentine’s Day and a bow and arrow."},
+  {"day":20,"type":"multiple_choice","question":"What color is a polar bear’s skin underneath its white fur?","answer":"Black","choices":["Black","Pink","White","Gray"],"hint":"It is a very dark color that absorbs sunlight."},
+  {"day":21,"type":"riddle","question":"In the traditional song, what is given on the fifth day of Christmas?","answer":"Five golden rings","acceptableAnswers":["5 golden rings","golden rings"],"hint":"The gift is jewelry, and the number is the day of the song."},
+  {"day":22,"type":"riddle","question":"I grow downward without roots, shine like glass in the sun, and vanish without a trace when the weather turns warm. What am I?","answer":"Icicle","acceptableAnswers":["icicle","an icicle","icicles"],"hint":"I hang from roof gutters and tree branches after a freeze."},
+  {"day":23,"type":"multiple_choice","question":"The famous giant Yule figure displayed each December is a holiday tradition from which country?","answer":"Sweden","choices":["Sweden","Spain","Canada","Japan"],"hint":"The tradition comes from Scandinavia."},
+  {"day":24,"type":"unscramble","question":"Unscramble the spiced, warm beverage traditionally served in mugs at European winter markets.","scrambled":"DLELMU IENW","answer":"mulled wine","acceptableAnswers":["mulledwine"],"hint":"It is served warm with fruit and warming spices."},
+  {"day":25,"type":"message","question":null,"answer":null,"message":"Merry Christmas Donny!"},
+  {"day":26,"type":"unscramble","question":"Unscramble the German Christmas loaf traditionally studded with dried fruit and dusted with powdered sugar.","scrambled":"LTSNOEL","answer":"stollen","acceptableAnswers":["christmas stollen"],"hint":"It shares its name with a tunnel, though it is a festive baked loaf."},
+  {"day":27,"type":"multiple_choice","question":"The wise men brought gold, frankincense, and which third gift to the child?","answer":"Myrrh","choices":["Myrrh","Silver","Silk","Olives"],"hint":"It is an aromatic resin used in perfume and incense."},
+  {"day":28,"type":"multiple_choice","question":"Where did the holiday name “Boxing Day” originally come from?","answer":"Charity alms boxes and servant gifts","choices":["Charity alms boxes and servant gifts","Traditional championship boxing matches","Returning unwanted gifts in boxes","Packing up Christmas decorations"],"hint":"The name refers to charitable collections and a custom of giving to household staff."},
+  {"day":29,"type":"riddle","question":"A Christmas bell rings six times in five seconds at an even pace. How many seconds does it take to ring twelve times?","answer":"11","acceptableAnswers":["11 seconds","eleven","eleven seconds"],"hint":"Count the intervals between the first and last ring."},
+  {"day":30,"type":"unscramble","question":"Unscramble the icy region at the top of the world where Santa’s workshop is traditionally imagined.","scrambled":"TICRAC","answer":"arctic","acceptableAnswers":["the arctic"],"hint":"It names Earth’s northern polar region."},
+  {"day":31,"type":"multiple_choice","question":"What does the Scottish New Year's Eve song title “Auld Lang Syne” literally translate to?","answer":"Old long since (days gone by)","choices":["Old long since (days gone by)","Happy New Year to all","Midnight bells ringing","Cheers to good fortune"],"hint":"The Scots phrase asks us to remember times that have passed."}
 ]
