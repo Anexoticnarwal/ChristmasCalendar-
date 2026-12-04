@@ -53,7 +53,7 @@
     "day": 7,
     "type": "unscramble",
     "question": "Unscramble the layer of soil that stays frozen for at least two consecutive years.",
-    "scrambled": "FROSTPERMA",
+    "scrambled": "PERMAFROST",
     "answer": "permafrost",
     "acceptableAnswers": ["perma frost"],
     "hint": "The term combines an idea of permanence with frozen ground."
@@ -121,7 +121,7 @@
     "type": "riddle",
     "question": "Three gift boxes are labeled “For Ava,” “For Ben,” and “For Both.” One holds gifts only for Ava, one only for Ben, and one gifts for both. Every label is wrong. From which labeled box should you first take one gift to identify all three boxes?",
     "answer": "For Both",
-    "acceptableAnswers": ["the for both box", "box labeled for both", "Ava and Ben", "the Ava and Ben box"],
+    "acceptableAnswers": ["the for both box", "box labeled for both", "Ava and Ben", "the Ava and Ben box", "both"],
     "hint": "Start with the box whose incorrect label rules out one of the three possible contents."
   },
   {
@@ -151,12 +151,11 @@
   },
   {
     "day": 19,
-    "type": "unscramble",
-    "question": "Unscramble the bank of loose snow piled up by the wind.",
-    "scrambled": "FTRIDNOWS",
-    "answer": "snowdrift",
-    "acceptableAnswers": ["snow drift"],
-    "hint": "It forms when gusts gather snow against a fence, wall, or other obstacle."
+    "type": "riddle",
+    "question": "I pull Santa’s sleigh on Christmas Eve, yet I share my name with the winged mascot of a February holiday. Which reindeer am I?",
+    "answer": "Cupid",
+    "acceptableAnswers": ["cupid"],
+    "hint": "Think of Valentine’s Day and a bow and arrow."
   },
   {
     "day": 20,
@@ -176,12 +175,11 @@
   },
   {
     "day": 22,
-    "type": "unscramble",
-    "question": "Unscramble the evergreen plant whose red berries and glossy leaves are often used in seasonal decorations.",
-    "scrambled": "LYHOL",
-    "answer": "holly",
-    "acceptableAnswers": [],
-    "hint": "Its spiky leaves appear in a well-known Christmas carol title."
+    "type": "riddle",
+    "question": "I grow downward without roots, shine like glass in the sun, and vanish without a trace when the weather turns warm. What am I?",
+    "answer": "Icicle",
+    "acceptableAnswers": ["icicle", "an icicle", "icicles"],
+    "hint": "I hang from roof gutters and tree branches after a freeze."
   },
   {
     "day": 23,
@@ -194,7 +192,7 @@
   {
     "day": 24,
     "type": "unscramble",
-    "question": "Unscramble the spiced, warm wine beverage traditionally served in mugs at European winter markets.",
+    "question": "Unscramble the spiced, warm beverage traditionally served in mugs at European winter markets.",
     "scrambled": "DLELMU IENW",
     "answer": "mulled wine",
     "acceptableAnswers": ["mulledwine"],
