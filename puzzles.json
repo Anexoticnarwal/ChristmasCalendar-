@@ -1,0 +1,260 @@
+[
+  {
+    "day": 1,
+    "type": "unscramble",
+    "question": "Unscramble the spiced, honey-sweetened treat often shaped into people and houses.",
+    "scrambled": "DRAEGBRNEIG",
+    "answer": "gingerbread",
+    "acceptableAnswers": ["gingerbread", "ginger bread"],
+    "hint": "It is a festive baked treat made with warming spices."
+  },
+  {
+    "day": 2,
+    "type": "multiple_choice",
+    "question": "What astronomical event brings the shortest day of the year to the Northern Hemisphere?",
+    "answer": "Winter solstice",
+    "choices": ["Equinox", "Winter solstice", "Solar eclipse", "Meteor shower"],
+    "hint": "It marks the turning point after which daylight gradually increases."
+  },
+  {
+    "day": 3,
+    "type": "riddle",
+    "question": "I drift from winter clouds, and no two of my delicate crystal patterns are exactly alike. What am I?",
+    "answer": "snowflake",
+    "acceptableAnswers": ["snowflake", "a snowflake", "snow crystal", "ice crystal"],
+    "hint": "Think of a tiny piece of frozen precipitation."
+  },
+  {
+    "day": 4,
+    "type": "unscramble",
+    "question": "Unscramble the long seasonal state of inactivity some animals enter to conserve energy.",
+    "scrambled": "NTOHRAEIBNI",
+    "answer": "hibernation",
+    "acceptableAnswers": ["hibernation", "winter sleep"],
+    "hint": "Bears are often associated with this seasonal behavior."
+  },
+  {
+    "day": 5,
+    "type": "multiple_choice",
+    "question": "Why do many evergreen conifers lose less water in winter than broad-leaved trees?",
+    "answer": "Waxy coating and small surface area",
+    "choices": ["Large broad leaves", "Waxy coating and small surface area", "Bright flowers", "Deep wood pores"],
+    "hint": "Consider the protective covering and shape of their leaves."
+  },
+  {
+    "day": 6,
+    "type": "multiple_choice",
+    "question": "Which famous Christmas song was first published under the title “One Horse Open Sleigh”?",
+    "answer": "Jingle Bells",
+    "choices": ["Jingle Bells", "Deck the Halls", "Silent Night", "The First Noel"],
+    "hint": "Its original title describes a horse-drawn winter ride."
+  },
+  {
+    "day": 7,
+    "type": "unscramble",
+    "question": "Unscramble the layer of soil that stays frozen for at least two consecutive years.",
+    "scrambled": "FROSTPERMA",
+    "answer": "permafrost",
+    "acceptableAnswers": ["permafrost", "perma frost"],
+    "hint": "The term combines an idea of permanence with frozen ground."
+  },
+  {
+    "day": 8,
+    "type": "multiple_choice",
+    "question": "During which Jewish festival is a candle added to the menorah on each of eight nights?",
+    "answer": "Hanukkah",
+    "choices": ["Hanukkah", "Diwali", "Kwanzaa", "Nowruz"],
+    "hint": "The celebration is also known as the Festival of Lights."
+  },
+  {
+    "day": 9,
+    "type": "riddle",
+    "question": "Ava, Ben, and Chloe race to deliver presents. Ava is not the fastest, and Ben finishes after Ava. Who finishes first?",
+    "answer": "Chloe",
+    "acceptableAnswers": ["chloe", "chloe the elf"],
+    "hint": "Use both clues: one racer is not first, and another finishes later than that racer."
+  },
+  {
+    "day": 10,
+    "type": "unscramble",
+    "question": "Unscramble the continent that contains the South Pole.",
+    "scrambled": "TACRANITCA",
+    "answer": "antarctica",
+    "acceptableAnswers": ["antarctica"],
+    "hint": "It is the southernmost continent, largely covered by ice."
+  },
+  {
+    "day": 11,
+    "type": "multiple_choice",
+    "question": "What happens in Earth’s upper atmosphere to create auroras?",
+    "answer": "Charged particles collide with gases",
+    "choices": ["Moonlight freezes in clouds", "Charged particles collide with gases", "Ice crystals reflect city lights", "Volcanoes release glowing dust"],
+    "hint": "The process begins with energetic particles from the Sun."
+  },
+  {
+    "day": 12,
+    "type": "riddle",
+    "question": "A cabin has four walls, and every wall faces south. What color would a polar bear seen walking past it appear to be?",
+    "answer": "white",
+    "acceptableAnswers": ["white", "white-colored", "white coloured"],
+    "hint": "First work out where on Earth a building could have all its walls face south."
+  },
+  {
+    "day": 13,
+    "type": "unscramble",
+    "question": "Unscramble the small metal instruments that jingle on a harness.",
+    "scrambled": "GHLSEI LSEBL",
+    "answer": "sleigh bells",
+    "acceptableAnswers": ["sleigh bells", "sleighbell", "sleighbells"],
+    "hint": "They make a bright jingling sound as a horse-drawn ride moves."
+  },
+  {
+    "day": 14,
+    "type": "multiple_choice",
+    "question": "What name is commonly used in North America for the species known as reindeer in Europe and Asia?",
+    "answer": "Caribou",
+    "choices": ["Caribou", "Elk", "Moose", "Muntjac"],
+    "hint": "It is a large member of the deer family."
+  },
+  {
+    "day": 15,
+    "type": "riddle",
+    "question": "Three gift boxes are labeled “For Ava,” “For Ben,” and “For Both.” One holds gifts only for Ava, one only for Ben, and one gifts for both. Every label is wrong. From which labeled box should you first take one gift to identify all three boxes?",
+    "answer": "For Both",
+    "acceptableAnswers": ["for both", "the for both box", "box labeled for both", "ava and ben", "the ava and ben box"],
+    "hint": "Start with the box whose incorrect label rules out one of the three possible contents."
+  },
+  {
+    "day": 16,
+    "type": "unscramble",
+    "question": "Unscramble the carved wooden figure who comes to life in a famous Christmas ballet.",
+    "scrambled": "KRCNTAUCRE",
+    "answer": "nutcracker",
+    "acceptableAnswers": ["nutcracker", "the nutcracker"],
+    "hint": "The ballet shares its name with a tool used to crack a hard-shelled snack."
+  },
+  {
+    "day": 17,
+    "type": "multiple_choice",
+    "question": "What is the Swahili name for the candle holder used during Kwanzaa?",
+    "answer": "Kinara",
+    "choices": ["Kinara", "Kikombe", "Mkeka", "Zawadi"],
+    "hint": "The word names the stand that holds the holiday candles."
+  },
+  {
+    "day": 18,
+    "type": "riddle",
+    "question": "I have a handle and a hollow middle. On a chilly evening, I can hold a drink that warms you. What am I?",
+    "answer": "cup",
+    "acceptableAnswers": ["cup", "a cup", "mug", "a mug"],
+    "hint": "It is a small drinking vessel often made of ceramic."
+  },
+  {
+    "day": 19,
+    "type": "unscramble",
+    "question": "Unscramble the bank of loose snow piled up by the wind.",
+    "scrambled": "FIRDNOWS",
+    "answer": "snowdrift",
+    "acceptableAnswers": ["snowdrift", "snow drift"],
+    "hint": "It forms when gusts gather snow against a fence, wall, or other obstacle."
+  },
+  {
+    "day": 20,
+    "type": "multiple_choice",
+    "question": "Which combination best explains how a polar bear stays warm in Arctic conditions?",
+    "answer": "Dense fur and thick body fat",
+    "choices": ["Dense fur and thick body fat", "Thin fur and long ears", "A thick feather layer", "Warm rocks beneath its paws"],
+    "hint": "Think about two natural forms of insulation."
+  },
+  {
+    "day": 21,
+    "type": "riddle",
+    "question": "In the traditional song, what is given on the fifth day of Christmas?",
+    "answer": "Five golden rings",
+    "acceptableAnswers": ["five golden rings", "5 golden rings", "golden rings"],
+    "hint": "The gift is jewelry, and the number is the day of the song."
+  },
+  {
+    "day": 22,
+    "type": "unscramble",
+    "question": "Unscramble the evergreen plant whose red berries and glossy leaves are often used in seasonal decorations.",
+    "scrambled": "LYHOL",
+    "answer": "holly",
+    "acceptableAnswers": ["holly"],
+    "hint": "Its spiky leaves appear in a well-known Christmas carol title."
+  },
+  {
+    "day": 23,
+    "type": "multiple_choice",
+    "question": "The famous giant Yule figure displayed each December is a holiday tradition from which country?",
+    "answer": "Sweden",
+    "choices": ["Sweden", "Spain", "Canada", "Japan"],
+    "hint": "The tradition comes from Scandinavia."
+  },
+  {
+    "day": 24,
+    "type": "unscramble",
+    "question": "Unscramble the warm, spiced wine drink traditionally served at Christmas markets.",
+    "scrambled": "DLELMU IENW",
+    "answer": "mulled wine",
+    "acceptableAnswers": ["mulled wine", "mulledwine"],
+    "hint": "It is made by gently heating wine with fruit and warming spices."
+  },
+  {
+    "day": 25,
+    "type": "message",
+    "question": null,
+    "answer": null,
+    "message": "Merry Christmas Donny!"
+  },
+  {
+    "day": 26,
+    "type": "unscramble",
+    "question": "Unscramble the German Christmas loaf traditionally studded with dried fruit and dusted with powdered sugar.",
+    "scrambled": "LTSNOEL",
+    "answer": "stollen",
+    "acceptableAnswers": ["stollen", "christmas stollen"],
+    "hint": "It shares its name with a tunnel, though it is a festive baked loaf."
+  },
+  {
+    "day": 27,
+    "type": "multiple_choice",
+    "question": "The wise men brought gold, frankincense, and which third gift to the child?",
+    "answer": "Myrrh",
+    "choices": ["Myrrh", "Silver", "Silk", "Olives"],
+    "hint": "It is an aromatic resin used in perfume and incense."
+  },
+  {
+    "day": 28,
+    "type": "multiple_choice",
+    "question": "Boxing Day is observed on December 26 in which Commonwealth country?",
+    "answer": "Canada",
+    "choices": ["Canada", "Peru", "Thailand", "Egypt"],
+    "hint": "It is a country in North America."
+  },
+  {
+    "day": 29,
+    "type": "riddle",
+    "question": "A Christmas bell rings six times in five seconds at an even pace. How many seconds does it take to ring twelve times?",
+    "answer": "11",
+    "acceptableAnswers": ["11", "11 seconds", "eleven", "eleven seconds"],
+    "hint": "Count the intervals between the first and last ring."
+  },
+  {
+    "day": 30,
+    "type": "unscramble",
+    "question": "Unscramble the icy region at the top of the world where Santa’s workshop is traditionally imagined.",
+    "scrambled": "TICRA",
+    "answer": "arctic",
+    "acceptableAnswers": ["arctic", "the arctic"],
+    "hint": "It begins with the same letter as “away in a...” and names Earth’s northern polar region."
+  },
+  {
+    "day": 31,
+    "type": "multiple_choice",
+    "question": "Which reindeer has a very shiny nose that is useful on the foggy Christmas Eve flight?",
+    "answer": "Rudolph",
+    "choices": ["Rudolph", "Dasher", "Comet", "Prancer"],
+    "hint": "The reindeer is the title character of a well-known holiday song."
+  }
+]

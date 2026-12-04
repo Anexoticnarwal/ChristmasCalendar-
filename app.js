@@ -1,56 +1,108 @@
 const STORAGE_KEY='winter-advent-calendar-v1';
+const $=id=>document.getElementById(id);
+const calendar=$('calendar'),backdrop=$('modal-backdrop'),gameArea=$('game-area');
+let puzzles=[],state=loadState(),activePuzzle=null,chosenLetters=[],previousFocus=null,toastTimer;
 
-const PUZZLES=[
-  ['scramble','Winter Baker','Unscramble the spiced, honey-sweetened treat often shaped into people and houses.','GINGERBREAD','Rearrange every letter once.'],
-  ['trivia','Longest Night','What astronomical event brings the shortest day of the year to the Northern Hemisphere?','winter solstice','Think about the Sun’s position at this December event.',['Winter solstice','Equinox','Solar eclipse','Meteor shower']],
-  ['logic','Snowflake Riddle','I drift from winter clouds, and no two of my delicate crystal patterns are exactly alike. What am I?','snowflake','Look for a six-sided icy crystal.'],
-  ['scramble','Deep Winter Rest','Unscramble the long seasonal state of inactivity some animals enter to conserve energy.','HIBERNATION','Use each letter exactly once.'],
-  ['trivia','Evergreen Needles','Why do many evergreen conifers lose less water in winter than broad-leaved trees?','waxy coating and small surface area','Consider the protective covering and shape of their leaves.',['Waxy coating and small surface area','Large broad leaves','Bright flowers','Deep wood pores']],
-  ['trivia','Jingle Bells','In the classic opening verse, how is the sleigh described before the singer goes over the fields?','one-horse open sleigh','Recall the exact description in the opening verse.',['One-horse open sleigh','Two-horse covered sleigh','Santa’s magical sleigh','Reindeer sleigh']],
-  ['scramble','Frozen Ground','Unscramble the layer of soil that stays frozen for at least two consecutive years.','PERMAFROST','Use each letter exactly once.'],
-  ['trivia','Festival of Lights','During which Jewish festival is a candle added to the menorah on each of eight nights?','hanukkah','It is associated with a menorah and eight nights.',['Hanukkah','Diwali','Kwanzaa','Nowruz']],
-  ['logic','The Three Elves','Three elves deliver gifts. Ava is not the fastest; Ben finishes after Ava. Who finishes first?','ava','Compare the finishing order.'],
-  ['scramble','Southern Ice','Unscramble the continent that contains the South Pole.','ANTARCTICA','Use each letter exactly once.'],
-  ['trivia','Winter Lights','What happens in Earth’s upper atmosphere to create auroras?','charged particles collide with gases','The Sun sends energetic particles toward Earth.',['Charged particles collide with gases','Moonlight freezes in clouds','Ice crystals reflect city lights','Volcanoes release glowing dust']],
-  ['logic','North Pole Cabin','A cabin has four walls, and every wall faces south. What color would a polar bear seen walking past it appear to be?','white','Consider which location would make every wall face south.'],
-  ['scramble','Christmas Sound','Unscramble the small metal instruments that jingle on a harness.','SLEIGH BELLS','Use every letter exactly once.'],
-  ['trivia','Winter Deer','What name is commonly used in North America for the species known as reindeer in Europe and Asia?','caribou','It is a large member of the deer family.',['Caribou','Elk','Moose','Muntjac']],
-  ['logic','Christmas Gift Boxes','Three boxes are labeled “For Ava,” “For Ben,” and “For Christmas.” Every label is wrong. From which labeled box should you first inspect one gift to identify all three owners?','the box labeled for christmas','The “For Christmas” label cannot describe its contents.'],
-  ['scramble','Ballet Toy','Unscramble the carved wooden figure who comes to life in a famous Christmas ballet.','NUTCRACKER','Use every letter exactly once.'],
-  ['trivia','Kwanzaa Symbol','What is the Swahili name for the candle holder used during Kwanzaa?','kinara','It holds the holiday’s seven candles.',['Kinara','Kikombe','Mkeka','Zawadi']],
-  ['logic','Cozy Drink','It keeps its companion warm and holds chocolate or tea, but it is empty when you finish it. What is it?','cup','It is a container used beside a fireplace or at a Christmas table.'],
-  ['scramble','Wind-Blown Snow','Unscramble the bank of loose snow piled up by the wind.','SNOWDRIFT','Use every letter exactly once.'],
-  ['trivia','Arctic Insulation','Which combination best explains how a polar bear stays warm in Arctic conditions?','dense fur and a thick layer of body fat','Think about natural insulation.',['Dense fur and thick body fat','Thin fur and long ears','A thick feather layer','Warm rocks beneath its paws']],
-  ['logic','Holiday Date','Yesterday was two days before Thursday. What day is tomorrow?','thursday','Work forward from the day that was yesterday.'],
-  ['scramble','Festive Evergreen','Unscramble the evergreen plant whose red berries and glossy leaves are often used in seasonal decorations.','HOLLY','Use every letter exactly once.'],
-  ['trivia','Giant Yule Tradition','The famous giant Yule figure displayed each December is a holiday tradition from which country?','sweden','The tradition is associated with Scandinavia.',['Sweden','Spain','Canada','Japan']],
-  ['scramble','Christmas Sweet','Unscramble the spiced, mulled wine drink traditionally served warm at Christmas markets.','MULLED WINE','Use every letter exactly once.'],
-  ['logic','Festive Message','What exact message should appear on Donny’s Christmas card?','merry christmas donny','The message is already written: Merry Christmas Donny!'],
-  ['trivia','German Christmas Treat','What traditional German fruit-and-spice loaf dusted with icing sugar is a Christmas favorite?','stollen','It is a festive loaf.',['Stollen','Panettone','Marzipan','Lebkuchen']],
-  ['trivia','The Three Gifts','The wise men brought gold, frankincense, and which third gift to the child?','myrrh','One of the gifts is also a fragrant resin.',['Myrrh','Silver','Incense','Olives']],
-  ['trivia','Boxing Day','Boxing Day is observed on December 26 in which Commonwealth country?','canada','It is a country on the North American continent.',['Canada','Peru','Thailand','Egypt']],
-  ['logic','Christmas Bell Timing','A Christmas bell rings six times in five seconds at an even pace. How many seconds does it take to ring twelve times?','11','Count the gaps between rings rather than the rings themselves.'],
-  ['scramble','North Pole Place','Unscramble the icy region at the top of the world where Santa’s workshop is traditionally imagined.','ARCTIC','Use every letter exactly once.'],
-  ['trivia','Final Christmas Question','Which reindeer has a very shiny nose that is useful on the foggy Christmas Eve flight?','rudolph','Think of the reindeer known for a glowing red nose.',['Rudolph','Dasher','Comet','Prancer']]
-].map((p,i)=>({day:i+1,type:p[0],title:'',prompt:p[2],answer:p[3],hint:p[4],options:p[5]||[]}));
-
-const $=id=>document.getElementById(id),calendar=$('calendar'),backdrop=$('modal-backdrop'),gameArea=$('game-area');
-let state=loadState(),activePuzzle=null,chosenLetters=[],previousFocus=null,toastTimer,traffic=null;
-
-function loadState(){try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');return{completed:Array.isArray(s.completed)?[...new Set(s.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=31))]:[],opened:Array.isArray(s.opened)?[...new Set(s.opened.filter(n=>Number.isInteger(n)&&n>=1&&n<=31))]:[],preview:Boolean(s.preview),streak:Number.isFinite(s.streak)?s.streak:0,lastCompletion:typeof s.lastCompletion==='string'?s.lastCompletion:''};}catch{return{completed:[],opened:[],preview:false,streak:0,lastCompletion:''};}}
+function loadState(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
+    return{
+      completed:Array.isArray(saved.completed)?[...new Set(saved.completed.filter(n=>Number.isInteger(n)&&n>=1&&n<=31))]:[],
+      opened:Array.isArray(saved.opened)?[...new Set(saved.opened.filter(n=>Number.isInteger(n)&&n>=1&&n<=31))]:[],
+      preview:Boolean(saved.preview),streak:Number.isFinite(saved.streak)?saved.streak:0,
+      lastCompletion:typeof saved.lastCompletion==='string'?saved.lastCompletion:''
+    };
+  }catch{return{completed:[],opened:[],preview:false,streak:0,lastCompletion:''};}
+}
 function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch{showToast('Progress could not be saved in this browser.');}}
-function dateKey(d){return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-function unlocked(day){const d=new Date();return state.preview||d.getMonth()!==11||day<=d.getDate();}
-function renderCalendar(){calendar.replaceChildren();for(const p of PUZZLES){const open=unlocked(p.day),done=state.completed.includes(p.day),b=document.createElement('button');b.type='button';b.className=`door ${open?'unlocked':'locked'}${done?' completed':''}`;b.setAttribute('aria-label',`Day ${p.day}${done?', completed':open?', open puzzle':', locked'}`);b.innerHTML=`<span class="door-number">${p.day}</span>${!open?'<span class="door-lock" aria-hidden="true">🔒</span>':''}${done?'<span class="door-badge" aria-hidden="true">✓</span>':''}`;b.addEventListener('click',()=>open?openPuzzle(p.day):showToast(`This door unlocks on December ${p.day}. Turn on Preview to open it now.`));calendar.appendChild(b);} $('progress-count').textContent=state.completed.length;$('streak-count').textContent=state.streak;$('preview-toggle').checked=state.preview;const d=new Date();$('date-note').textContent=state.preview?'Preview mode: all doors are open':d.getMonth()===11?`Today: ${new Intl.DateTimeFormat(undefined,{month:'long',day:'numeric'}).format(d)}`:'Off-season: all doors are available';}
-function openPuzzle(day){activePuzzle=PUZZLES[day-1];if(!activePuzzle)return;previousFocus=document.activeElement;chosenLetters=[];traffic=null;state.opened=[...new Set([...state.opened,day])];saveState();$('day-pill').textContent=`DAY ${day}`;$('game-label').textContent=activePuzzle.type==='scramble'?'WORD SCRAMBLE':activePuzzle.type==='trivia'?'WINTER TRIVIA':'BRAIN TEASER';$('modal-title').textContent=activePuzzle.title;$('puzzle-prompt').textContent=activePuzzle.prompt;$('feedback').textContent='';$('feedback').className='feedback';$('hint-text').hidden=true;$('fact-card').hidden=true;$('hint-button').hidden=false;$('submit-button').hidden=false;$('hint-button').disabled=state.completed.includes(day);$('submit-button').disabled=state.completed.includes(day);$('submit-button').textContent=state.completed.includes(day)?'Already completed':'Check answer';renderGame();backdrop.hidden=false;document.body.classList.add('modal-open');$('modal-close').focus();}
-function renderGame(){gameArea.replaceChildren();if(activePuzzle.type==='traffic'){startTraffic();return;}if(activePuzzle.type==='trivia'){const group=document.createElement('div');group.className='answer-options';group.setAttribute('role','group');group.setAttribute('aria-label','Answer choices');for(const option of [...activePuzzle.options].sort(()=>Math.random()-.5)){const b=document.createElement('button');b.type='button';b.className='option-button';b.textContent=option;b.addEventListener('click',()=>{group.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');group.dataset.answer=option;});group.appendChild(b);}gameArea.appendChild(group);return;}if(activePuzzle.type==='scramble'){const selected=document.createElement('div');selected.className='selected-word';selected.id='selected-word';selected.setAttribute('aria-label','Your answer');gameArea.appendChild(selected);const tiles=document.createElement('div');tiles.className='letter-tiles';tiles.id='letter-tiles';const letters=activePuzzle.answer.replace(/[^a-z]/gi,'').toUpperCase().split('').map((letter,id)=>({letter,id}));for(let i=letters.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[letters[i],letters[j]]=[letters[j],letters[i]];}if(letters.map(x=>x.letter).join('')===activePuzzle.answer.replace(/[^a-z]/gi,'').toUpperCase())letters.push(letters.shift());for(const item of letters){const b=document.createElement('button');b.type='button';b.className='letter-tile';b.textContent=item.letter;b.dataset.id=item.id;b.addEventListener('click',()=>{chosenLetters.push(item);b.disabled=true;b.classList.add('used');renderSelected();});tiles.appendChild(b);}gameArea.appendChild(tiles);const tools=document.createElement('div');tools.className='word-tools';const clear=document.createElement('button');clear.type='button';clear.className='button button-quiet';clear.textContent='Clear';clear.addEventListener('click',clearLetters);tools.appendChild(clear);gameArea.appendChild(tools);renderSelected();}const label=document.createElement('label');label.className='text-answer-label';label.htmlFor='typed-answer';label.textContent='Your answer';const input=document.createElement('input');input.className='answer-input';input.id='typed-answer';input.type='text';input.autocomplete='off';input.setAttribute('aria-label','Enter your answer');input.addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer();});label.appendChild(input);gameArea.appendChild(label);}
-function renderSelected(){const box=$('selected-word');if(!box)return;box.replaceChildren();if(!chosenLetters.length){const span=document.createElement('span');span.className='placeholder';span.textContent='Tap letters to build your answer';box.appendChild(span);return;}chosenLetters.forEach((item,index)=>{const b=document.createElement('button');b.type='button';b.className='selected-letter selected-letter-button';b.textContent=item.letter;b.setAttribute('aria-label',`Remove letter ${item.letter}`);b.addEventListener('click',()=>{chosenLetters.splice(index,1);const tile=document.querySelector(`.letter-tile[data-id="${item.id}"]`);if(tile){tile.disabled=false;tile.classList.remove('used');}renderSelected();});box.appendChild(b);});}
-function clearLetters(){chosenLetters=[];document.querySelectorAll('.letter-tile').forEach(b=>{b.disabled=false;b.classList.remove('used');});renderSelected();}
-function normalize(v){return String(v).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');}
-function checkAnswer(){if(!activePuzzle||state.completed.includes(activePuzzle.day))return;if(activePuzzle.type==='traffic'){if(traffic?.won)completePuzzle('🎄 Sleigh delivered! You solved the traffic puzzle!');else setFeedback('The sleigh still needs to clear the exit completely.','try-again');return;}let guess=activePuzzle.type==='trivia'?gameArea.querySelector('.answer-options')?.dataset.answer||'':$('typed-answer')?.value.trim()||'';if(activePuzzle.type==='scramble'&&!guess)guess=chosenLetters.map(x=>x.letter).join('');if(!guess){setFeedback('Choose or enter an answer to give it a try!','gentle');return;}const accepted=[activePuzzle.answer,...(activePuzzle.acceptedAnswers||[])];if(accepted.some(a=>normalize(a)===normalize(guess)))completePuzzle();else setFeedback('Not quite—but you’re getting closer. Give it another try!','try-again');}
-function setFeedback(text,kind){$('feedback').textContent=text;$('feedback').className=`feedback ${kind}`;}
-function completePuzzle(message='Wonderful work—you got it!'){if(!activePuzzle||state.completed.includes(activePuzzle.day))return;const today=dateKey(new Date()),yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);state.completed.push(activePuzzle.day);if(state.lastCompletion!==today){state.streak=state.lastCompletion===dateKey(yesterday)?state.streak+1:1;state.lastCompletion=today;}saveState();renderCalendar();setFeedback(message,'correct');$('submit-button').disabled=true;$('submit-button').textContent='Solved!';$('hint-button').disabled=true;$('fact-card').textContent='Keep your Christmas curiosity glowing!';$('fact-card').hidden=false;}
-function closePuzzle(){backdrop.hidden=true;document.body.classList.remove('modal-open');if(previousFocus)previousFocus.focus();}
-function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('visible'),3200);}
+function dateKey(date){return`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
+function unlocked(day){const now=new Date();return state.preview||now.getMonth()!==11||day<=now.getDate();}
+function showToast(message){const toast=$('toast');toast.textContent=message;toast.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('visible'),3200);}
+function setFeedback(message,kind){$('feedback').textContent=message;$('feedback').className=`feedback ${kind}`;}
 
-$('hint-button').addEventListener('click',()=>{if(!activePuzzle)return;$('hint-text').textContent=`Hint: ${activePuzzle.hint||'Read the clue carefully.'}`;$('hint-text').hidden=false;});$('submit-button').addEventListener('click',checkAnswer);$('modal-close').addEventListener('click',closePuzzle);backdrop.addEventListener('click',e=>{if(e.target===backdrop)closePuzzle();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!backdrop.hidden)closePuzzle();});$('preview-toggle').addEventListener('change',()=>{state.preview=$('preview-toggle').checked;saveState();renderCalendar();showToast(state.preview?'Preview mode on—every day is unlocked!':'Preview mode off.');});renderCalendar();
+function renderCalendar(){
+  calendar.replaceChildren();
+  for(const puzzle of puzzles){
+    const open=unlocked(puzzle.day),done=state.completed.includes(puzzle.day),button=document.createElement('button');
+    button.type='button';button.className=`door ${open?'unlocked':'locked'}${done?' completed':''}`;
+    button.setAttribute('aria-label',`Day ${puzzle.day}${done?', completed':open?', open puzzle':', locked'}`);
+    button.innerHTML=`<span class="door-number">${puzzle.day}</span>${!open?'<span class="door-lock" aria-hidden="true">🔒</span>':''}${done?'<span class="door-badge" aria-hidden="true">✓</span>':''}`;
+    button.addEventListener('click',()=>open?openPuzzle(puzzle.day):showToast(`This door unlocks on December ${puzzle.day}. Turn on Preview to open it now.`));
+    calendar.appendChild(button);
+  }
+  $('progress-count').textContent=state.completed.length;$('streak-count').textContent=state.streak;$('preview-toggle').checked=state.preview;
+  const now=new Date();$('date-note').textContent=state.preview?'Preview mode: all doors are open':now.getMonth()===11?`Today: ${new Intl.DateTimeFormat(undefined,{month:'long',day:'numeric'}).format(now)}`:'Off-season: all doors are available';
+}
+function openPuzzle(day){
+  activePuzzle=puzzles.find(item=>item.day===day);if(!activePuzzle)return;
+  previousFocus=document.activeElement;chosenLetters=[];state.opened=[...new Set([...state.opened,day])];saveState();
+  $('day-pill').textContent=`DAY ${day}`;$('game-label').textContent=activePuzzle.type==='unscramble'?'WORD SCRAMBLE':activePuzzle.type==='multiple_choice'?'HOLIDAY TRIVIA':activePuzzle.type==='message'?'A CHRISTMAS GREETING':'BRAIN TEASER';
+  $('modal-title').textContent='';$('modal-title').hidden=true;
+  $('puzzle-prompt').textContent=activePuzzle.question||'';$('puzzle-prompt').hidden=activePuzzle.type==='message';
+  $('feedback').textContent='';$('feedback').className='feedback';$('hint-text').hidden=true;$('fact-card').hidden=true;
+  const completed=state.completed.includes(day);
+  $('hint-button').hidden=activePuzzle.type==='message';$('submit-button').hidden=false;
+  $('hint-button').disabled=completed;$('submit-button').disabled=completed;
+  $('submit-button').textContent=completed?'Already completed':activePuzzle.type==='message'?'Celebrate!':'Check answer';
+  renderGame();backdrop.hidden=false;document.body.classList.add('modal-open');$('modal-close').focus();
+}
+function renderGame(){
+  gameArea.replaceChildren();
+  if(activePuzzle.type==='message'){
+    const card=document.createElement('div');card.className='fact-card greeting-card';card.setAttribute('role','status');card.textContent=activePuzzle.message;gameArea.appendChild(card);return;
+  }
+  if(activePuzzle.type==='multiple_choice'){
+    const group=document.createElement('div');group.className='answer-options';group.setAttribute('role','group');group.setAttribute('aria-label','Answer choices');
+    const choices=[...activePuzzle.choices];for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
+    for(const choice of choices){const button=document.createElement('button');button.type='button';button.className='option-button';button.textContent=choice;button.addEventListener('click',()=>{group.querySelectorAll('button').forEach(item=>item.classList.remove('selected'));button.classList.add('selected');group.dataset.answer=choice;});group.appendChild(button);}
+    gameArea.appendChild(group);return;
+  }
+  if(activePuzzle.type==='unscramble'){
+    const selected=document.createElement('div');selected.className='selected-word';selected.id='selected-word';selected.setAttribute('aria-label','Your answer');gameArea.appendChild(selected);
+    const tiles=document.createElement('div');tiles.className='letter-tiles';tiles.id='letter-tiles';
+    const letters=activePuzzle.scrambled.replace(/\s/g,'').split('').map((letter,id)=>({letter,id}));
+    for(const item of letters){const button=document.createElement('button');button.type='button';button.className='letter-tile';button.textContent=item.letter;button.dataset.id=item.id;button.addEventListener('click',()=>{chosenLetters.push(item);button.disabled=true;button.classList.add('used');renderSelected();});tiles.appendChild(button);}
+    gameArea.appendChild(tiles);
+    const tools=document.createElement('div');tools.className='word-tools';const clear=document.createElement('button');clear.type='button';clear.className='button button-quiet';clear.textContent='Clear';clear.addEventListener('click',clearLetters);tools.appendChild(clear);gameArea.appendChild(tools);renderSelected();
+  }
+  const label=document.createElement('label');label.className='text-answer-label';label.htmlFor='typed-answer';label.textContent='Your answer';const input=document.createElement('input');input.className='answer-input';input.id='typed-answer';input.type='text';input.autocomplete='off';input.setAttribute('aria-label','Enter your answer');input.addEventListener('keydown',event=>{if(event.key==='Enter')checkAnswer();});label.appendChild(input);gameArea.appendChild(label);
+}
+function renderSelected(){
+  const box=$('selected-word');if(!box)return;box.replaceChildren();
+  if(!chosenLetters.length){const placeholder=document.createElement('span');placeholder.className='placeholder';placeholder.textContent='Tap letters to build your answer';box.appendChild(placeholder);return;}
+  chosenLetters.forEach((item,index)=>{const button=document.createElement('button');button.type='button';button.className='selected-letter selected-letter-button';button.textContent=item.letter;button.setAttribute('aria-label',`Remove letter ${item.letter}`);button.addEventListener('click',()=>{chosenLetters.splice(index,1);const tile=document.querySelector(`.letter-tile[data-id="${item.id}"]`);if(tile){tile.disabled=false;tile.classList.remove('used');}renderSelected();});box.appendChild(button);});
+}
+function clearLetters(){chosenLetters=[];document.querySelectorAll('.letter-tile').forEach(button=>{button.disabled=false;button.classList.remove('used');});renderSelected();}
+function normalizeAnswer(value){return String(value??'').trim().toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^[\s.,!?;:'"()[\]{}-]*(?:a|an|the)\b\s*/i,'').replace(/[^a-z0-9]/g,'');}
+function checkAnswer(){
+  if(!activePuzzle||state.completed.includes(activePuzzle.day))return;
+  if(activePuzzle.type==='message'){completePuzzle('Merry Christmas!');return;}
+  let guess=activePuzzle.type==='multiple_choice'?gameArea.querySelector('.answer-options')?.dataset.answer||'':$('typed-answer')?.value.trim()||'';
+  if(activePuzzle.type==='unscramble'&&!guess)guess=chosenLetters.map(item=>item.letter).join('');
+  if(!guess){setFeedback('Choose or enter an answer to give it a try!','gentle');return;}
+  const accepted=[activePuzzle.answer,...(activePuzzle.acceptableAnswers||[])];
+  if(accepted.some(answer=>normalizeAnswer(answer)===normalizeAnswer(guess)))completePuzzle();else setFeedback('Not quite—but you’re getting closer. Give it another try!','try-again');
+}
+function completePuzzle(message='Wonderful work—you got it!'){
+  if(!activePuzzle||state.completed.includes(activePuzzle.day))return;
+  const today=dateKey(new Date()),yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);state.completed.push(activePuzzle.day);
+  if(state.lastCompletion!==today){state.streak=state.lastCompletion===dateKey(yesterday)?state.streak+1:1;state.lastCompletion=today;}
+  saveState();renderCalendar();setFeedback(message,'correct');$('submit-button').disabled=true;$('submit-button').textContent='Solved!';$('hint-button').disabled=true;
+  if(activePuzzle.type!=='message'){$('fact-card').textContent='Keep your Christmas curiosity glowing!';$('fact-card').hidden=false;}
+}
+function closePuzzle(){backdrop.hidden=true;document.body.classList.remove('modal-open');if(previousFocus)previousFocus.focus();}
+
+$('hint-button').addEventListener('click',()=>{if(!activePuzzle)return;$('hint-text').textContent=`Hint: ${activePuzzle.hint||'Read the clue carefully.'}`;$('hint-text').hidden=false;});
+$('submit-button').addEventListener('click',checkAnswer);$('modal-close').addEventListener('click',closePuzzle);
+backdrop.addEventListener('click',event=>{if(event.target===backdrop)closePuzzle();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!backdrop.hidden)closePuzzle();});
+$('preview-toggle').addEventListener('change',()=>{state.preview=$('preview-toggle').checked;saveState();renderCalendar();showToast(state.preview?'Preview mode on—every day is unlocked!':'Preview mode off.');});
+async function initialize(){
+  try{
+    const response=await fetch('puzzles.json?v=20261204-32');if(!response.ok)throw new Error(`Puzzle data request failed: ${response.status}`);
+    puzzles=await response.json();
+    if(puzzles.length!==31||puzzles.some((puzzle,index)=>puzzle.day!==index+1))throw new Error('Puzzle data must contain exactly 31 consecutively numbered days.');
+    renderCalendar();
+  }catch(error){console.error(error);showToast('The calendar could not load its puzzle data. Please refresh the page.');}
+}
+initialize();
