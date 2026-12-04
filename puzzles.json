@@ -99,7 +99,7 @@
   {
     "day": 12,
     "type": "riddle",
-    "question": "A cabin has four walls, and every wall faces south. What color would a polar bear seen walking past it appear to be?",
+    "question": "A cabin has four walls, and every wall faces south. What color would a bear seen walking past it appear to be?",
     "answer": "White",
     "acceptableAnswers": ["white", "white-colored", "white coloured", "a white bear"],
     "hint": "First work out where on Earth a building could have all its walls face south."
